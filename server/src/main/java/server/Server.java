@@ -14,6 +14,8 @@ import service.GameService;
 import service.UserService;
 import userrecords.*;
 import gamerecord.*;
+import io.javalin.Javalin;
+import websocket.WebSocketHandler;
 
 
 public class Server {
@@ -22,14 +24,16 @@ public class Server {
     DatabaseGameData gameData = new DatabaseGameData();
     DatabaseUserData userData = new DatabaseUserData();
 
+    private final WebSocketHandler webSocketHandler = new WebSocketHandler();
+
     //the Serevices
     ClearService clearService = new ClearService(userData, gameData, authData);
     GameService gameService = new GameService(userData, gameData, authData);
     UserService userService = new UserService(userData, authData);
 
-
     private final Javalin javalin;
     private final ClearHandler clearHandler = new ClearHandler(clearService);
+
 
 
     public Server() {
@@ -43,9 +47,16 @@ public class Server {
         javalin.put("/game", this::joinGame);
         javalin.delete("/db", this::clearDb);
         javalin.exception(DataAccessException.class, this::exceptionHandler);
-
+        javalin.ws("/ws", wsConfig -> {
+            wsConfig.onConnect(webSocketHandler);
+            wsConfig.onMessage(webSocketHandler);
+            wsConfig.onClose(webSocketHandler);
+        });
     }
 
+    public void basicWS() {
+        System.out.print("in Server - basic WS test");
+    }
     public void clearDb(@NotNull Context context) throws DataAccessException {
         clearHandler.clear();
         context.status(200);

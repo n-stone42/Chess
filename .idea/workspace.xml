@@ -4,16 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 5- better error messages">
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 5- commit after passoff changes">
+      <change afterPath="$PROJECT_DIR$/client/src/main/java/client/MessageObserver.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/main/java/websocket/ConnectionManger.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/test/java/passoff/server/server/TestFactory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/server/src/test/java/passoff/server/server/WebSocketTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/commands/UserGameCommand.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/messages/ServerMessage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/client.iml" beforeDir="false" afterPath="$PROJECT_DIR$/client/client.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ServerFacade.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ServerFacade.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/client/client/ChessClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ChessClient.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/client/client/ServerFacade.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ServerFacade.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/dataaccess/DatabaseGameData.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/dataaccess/DatabaseGameData.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/dataaccess/DatabaseUserData.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/dataaccess/DatabaseUserData.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseGameData.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseGameData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseUserData.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseUserData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/server.iml" beforeDir="false" afterPath="$PROJECT_DIR$/server/server.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/main/java/server/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/server/Server.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,61 +76,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.1011935249007307E-11" />
-      <entry key="MS500" value="0.0073196988036908234" />
-      <entry key="S2" value="0.2924982706243575" />
-      <entry key="S5" value="0.611574432619669" />
-      <entry key="S10" value="0.7820322452556986" />
-      <entry key="S30" value="0.9213151658466688" />
-      <entry key="S60" value="0.9598537407164605" />
-      <entry key="M2" value="0.9832725526171284" />
-      <entry key="M5" value="1.2988082150066806" />
-      <entry key="M10" value="2.3530464492811958" />
-      <entry key="M15" value="3.2246770040252066" />
-      <entry key="M30" value="4.655726888211301" />
-      <entry key="H1" value="6.312123104175015" />
-      <entry key="H2" value="24.938358553988188" />
-      <entry key="H4" value="134.94602764449735" />
-      <entry key="D1" value="1103.3086021656475" />
-      <entry key="W1" value="3891.375535614127" />
+      <entry key="MS100" value="7.876822622330473E-61" />
+      <entry key="MS500" value="9.539359056727113E-13" />
+      <entry key="S2" value="0.0011446775077823474" />
+      <entry key="S5" value="0.09923012521271887" />
+      <entry key="S10" value="0.5047684077347661" />
+      <entry key="S30" value="1.6210842569315596" />
+      <entry key="S60" value="2.2180576677899175" />
+      <entry key="M2" value="2.928244185919516" />
+      <entry key="M5" value="5.696079609030082" />
+      <entry key="M10" value="10.487939603062461" />
+      <entry key="M15" value="14.904655140318471" />
+      <entry key="M30" value="25.79289799939806" />
+      <entry key="H1" value="39.58087173812672" />
+      <entry key="H2" value="52.89142614389907" />
+      <entry key="H4" value="66.6486956169963" />
+      <entry key="D1" value="470.6545894891396" />
+      <entry key="W1" value="3500.118415595892" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0000000000000004" />
-      <entry key="S60" value="1.0000000335123498" />
-      <entry key="M2" value="1.000316965037651" />
-      <entry key="M5" value="1.0770265949806168" />
-      <entry key="M10" value="1.480700819991307" />
-      <entry key="M15" value="1.8850251955138573" />
-      <entry key="M30" value="2.6297798923523077" />
-      <entry key="H1" value="3.4275584314358705" />
-      <entry key="H2" value="10.955609620390076" />
-      <entry key="H4" value="56.74982834432465" />
-      <entry key="D1" value="422.1178671732155" />
-      <entry key="W1" value="1432.1269627128263" />
+      <entry key="MS100" value="1.0000005477420593" />
+      <entry key="MS500" value="1.0564169271641375" />
+      <entry key="S2" value="1.6921353975454188" />
+      <entry key="S5" value="2.815079926000456" />
+      <entry key="S10" value="3.9919917811063943" />
+      <entry key="S30" value="5.6185235351234795" />
+      <entry key="S60" value="6.260507714870454" />
+      <entry key="M2" value="6.929911480589338" />
+      <entry key="M5" value="8.991332568628364" />
+      <entry key="M10" value="11.283158784549988" />
+      <entry key="M15" value="12.748016672632263" />
+      <entry key="M30" value="15.542754877963754" />
+      <entry key="H1" value="18.505212964144672" />
+      <entry key="H2" value="21.055324588927338" />
+      <entry key="H4" value="23.8270419698517" />
+      <entry key="D1" value="161.7433937630948" />
+      <entry key="W1" value="1259.8397996362191" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="8.87213305567524E-10" />
-      <entry key="MS500" value="0.015978208221357433" />
-      <entry key="S2" value="0.502537253751601" />
-      <entry key="S5" value="1.1271203835107617" />
-      <entry key="S10" value="1.4959682784456783" />
-      <entry key="S30" value="1.814016095382573" />
-      <entry key="S60" value="1.9045477341949966" />
-      <entry key="M2" value="1.955505060824476" />
-      <entry key="M5" value="2.3641220887947827" />
-      <entry key="M10" value="3.8268894813099323" />
-      <entry key="M15" value="5.104469586738786" />
-      <entry key="M30" value="7.28228342061473" />
-      <entry key="H1" value="9.737700693395103" />
-      <entry key="H2" value="35.8906805307928" />
-      <entry key="H4" value="191.68686888741814" />
-      <entry key="D1" value="1525.4134115286336" />
-      <entry key="W1" value="5323.494967872157" />
+      <entry key="MS100" value="0.003472041724344434" />
+      <entry key="MS500" value="0.3262115348505233" />
+      <entry key="S2" value="1.092221580545074" />
+      <entry key="S5" value="2.322552298621484" />
+      <entry key="S10" value="3.9748780234823795" />
+      <entry key="S30" value="6.941922790687085" />
+      <entry key="S60" value="8.3033782551347" />
+      <entry key="M2" value="9.75933810359318" />
+      <entry key="M5" value="14.635216534608405" />
+      <entry key="M10" value="21.735658511408836" />
+      <entry key="M15" value="27.62380748617454" />
+      <entry key="M30" value="41.314952238729624" />
+      <entry key="H1" value="58.0717388238907" />
+      <entry key="H2" value="73.93763001566197" />
+      <entry key="H4" value="90.470188996405" />
+      <entry key="D1" value="632.3923441663786" />
+      <entry key="W1" value="4759.951521973219" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -294,7 +298,7 @@
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_directory_selection&quot;: &quot;C:/Users/natha/Desktop/cs240/Chess/shared/src/main/java&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/natha/Desktop/cs240/Chess/client/src/test/java/client&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/natha/Desktop/cs240/Chess/server/src/main/java&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -310,11 +314,11 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\natha\Desktop\cs240\Chess\server\src\main\java" />
+      <recent name="C:\Users\natha\Desktop\cs240\Chess\shared\src\test\java" />
+      <recent name="C:\Users\natha\Desktop\cs240\Chess\server\src\test\java\passoff\server" />
       <recent name="C:\Users\natha\Desktop\cs240\Chess\client\src\test\java\client" />
       <recent name="C:\Users\natha\Desktop\cs240\Chess\client\src\main\java\ui" />
-      <recent name="C:\Users\natha\Desktop\cs240\Chess\server\src\test\java\passoff\server" />
-      <recent name="C:\Users\natha\Desktop\cs240\Chess\server\src\main\java\dataaccess" />
-      <recent name="C:\Users\natha\Desktop\cs240\Chess\server\src\main\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\natha\Desktop\cs240\Chess\server\src\main\java\server" />
@@ -444,7 +448,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="progress on passing self written postiveRegister user test" />
     <MESSAGE value="phase 5- removed delete tables functions" />
     <MESSAGE value="phase 5- added in same error handleing as eariler today" />
     <MESSAGE value="phase 5- positive Logout working" />
@@ -469,7 +472,8 @@
     <MESSAGE value="phase 5- code quality 5 and more cleanup" />
     <MESSAGE value="phase 5- fixing what port to run on" />
     <MESSAGE value="phase 5- better error messages" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 5- better error messages" />
+    <MESSAGE value="phase 5- commit after passoff changes" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 5- commit after passoff changes" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -495,6 +499,11 @@
           <url>file://$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java</url>
           <line>34</line>
           <option name="timeStamp" value="154" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/server/src/test/java/passoff/server/server/WebSocketTests.java</url>
+          <line>65</line>
+          <option name="timeStamp" value="155" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/server/src/main/java/dataaccess/MemoryAuthDAO.java</url>

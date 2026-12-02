@@ -11,6 +11,7 @@ import chess.ChessGame;
 import exception.DataAccessException;
 import model.ModifiedGameData;
 
+import javax.management.Notification;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
@@ -21,9 +22,15 @@ public class ChessClient  {
     private String sessionAuthToken;
     private ServerFacade serverFacade;
     private DrawBoard drawBoard = new DrawBoard();
+    private final WebSocketConnector ws;
 
     public ChessClient(String url) throws DataAccessException {
         serverFacade = new ServerFacade(url);
+        ws = new WebSocketConnector(url);
+    }
+
+    public void notify(Notification message) {
+        System.out.print(message.getMessage());
     }
 
     public boolean isSignedIn() {
@@ -31,7 +38,7 @@ public class ChessClient  {
     }
 
     public void read() { // will read and print the needed statement
-        System.out.println("welcome to the CS240 Chess Server, check it out mate");
+        System.out.println("welcome to the CS240 Chess Server");
         System.out.println(help());
 
         Scanner scanner =  new Scanner(System.in);
@@ -79,10 +86,21 @@ public class ChessClient  {
                 case "create" -> createGame(params);
                 case "join" -> joinGame(params);
                 case "observe" -> viewGame(params);
+                case "connect" -> sendMessage(); //TODO
+                    //connect, make move, leave, resign
             };
         } catch (Exception exception) {
             return exception.getMessage();
         }
+    }
+
+    public String sendMessage() throws Exception{
+        ws.send("testing connect");
+        return "sent message";
+    }
+
+    public void connect(String parmas) {
+
     }
 
     public String help() {
