@@ -23,7 +23,7 @@ import java.util.Scanner;
 public class ChessClient  {
 
     private String sessionAuthToken;
-    private Integer gameID;
+    private Integer connectionGameID;
     private ServerFacade serverFacade;
     private DrawBoard drawBoard = new DrawBoard();
     private final WebSocketConnector ws;
@@ -63,11 +63,11 @@ public class ChessClient  {
     }
 
     private String basicPrint() {
-        if (isSignedIn()) {
-            return "[logged in] >>>: ";
-        }
         if (isInGameplay()) {
             return "gameplay >>>: ";
+        }
+        if (isSignedIn()) {
+            return "[logged in] >>>: ";
         }
         return "[logged out] >>>: ";
     }
@@ -110,6 +110,7 @@ public class ChessClient  {
             int gameID = Integer.parseInt(params[0]);
             UserGameCommand connectCommand = new UserGameCommand(UserGameCommand.CommandType.CONNECT, sessionAuthToken, gameID );
             ws.sendGameCommand(connectCommand);
+            connectionGameID = gameID;
             return "connected";
         }
         return "error, failed to connect, try to signin in first";
@@ -125,7 +126,7 @@ public class ChessClient  {
                 quit""";
         }
 
-        if (gameID !=null) {
+        if (isInGameplay()) {
             return """
             gameplay
             redraw chess board - given new chess board
@@ -296,6 +297,6 @@ public class ChessClient  {
     }
 
     public boolean isInGameplay() {
-        return !(gameID == null);
+        return !(connectionGameID == null);
     }
 }

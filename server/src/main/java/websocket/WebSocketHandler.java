@@ -59,7 +59,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 //                System.out.print("broadcasting");
                 NotificationMessage nMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION,
                         message);
-                connections.broadcastToGame(data.gameID(), nMessage);
+                connections.broadcastToGame(data.gameID(), nMessage, session);
                 return loadGame;
             }
 //            System.out.println("NOT broadcasting");
@@ -76,14 +76,14 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             GameData game = gameData.getGame(gameID);
             if (game.whiteUsername() != null && game.whiteUsername().equals(username)) {
 //                System.out.println("white connecting");
-                return "white";
+                return username +" is connecting as white";
             }
             if (game.blackUsername() != null && game.blackUsername().equals(username)) {
 //                System.out.println("black connecting");
-                return "black";
+                return username + " is connecting as black";
             }
 //            System.out.println("joining as an observer");
-            return "null";
+            return username + " is connecting as observer";
         }
         catch (Exception e) {
 //            System.out.print("could not find connecting player color: " + e);

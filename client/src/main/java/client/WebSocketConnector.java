@@ -25,11 +25,11 @@ public class WebSocketConnector extends Endpoint {
 
             this.session.addMessageHandler(new MessageHandler.Whole<String>() {
                 public void onMessage(String message) {
-                    System.out.println("in onMessage recived: "+ message);
+//                    System.out.println("in onMessage recived: "+ message);
                     ServerMessage base = new Gson().fromJson(message, ServerMessage.class);
                     if (base.getServerMessageType() == ServerMessage.ServerMessageType.NOTIFICATION) {
                         NotificationMessage nm = new Gson().fromJson(message, NotificationMessage.class);
-                        System.out.print("Notification message found: " + nm.getMessage());
+//                        System.out.print("Notification message found: " + nm.getMessage());
                     }
                 }
             });
