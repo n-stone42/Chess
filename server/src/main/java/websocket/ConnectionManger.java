@@ -1,6 +1,10 @@
 package websocket;
 
 import org.eclipse.jetty.websocket.api.Session;
+import websocket.messages.NotificationMessage;
+import websocket.messages.ServerMessage;
+import com.google.gson.Gson;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -20,6 +24,19 @@ public class ConnectionManger {
         return false;
     }
 
+    public void add(int gameID, Session session) {
+        if (connections.get(gameID) != null) {
+            ArrayList<Session> temp = connections.get(gameID);
+            temp.add(session);
+            connections.remove(gameID);
+            connections.put(gameID, temp);
+            return;
+        }
+        ArrayList<Session> temp = new ArrayList<>();
+        temp.add(session);
+        connections.put(gameID, temp);
+    }
+
     public void remove(int gameID, Session session) {
         ArrayList<Session> temp = connections.get(gameID);
         ArrayList<Session> newList = new ArrayList<>();
@@ -30,5 +47,21 @@ public class ConnectionManger {
         }
         connections.remove(gameID);
         connections.put(gameID, newList);
+    }
+
+    public void broadcastToGame(int gameID, NotificationMessage notification) throws Exception {
+        try {
+            for (Session session : getSessions(gameID)) {
+                if (session.isOpen()) {
+//                    System.out.println("broadcasting to game ID:" + gameID);
+                    String message = new Gson().toJson(notification);
+                    System.out.print("json beign send from server:" + message);
+                    session.getRemote().sendString(message);
+                }
+            }
+        }
+        catch (Exception e)
+        { System.out.print("error in broadCasting to game");
+        }
     }
 }

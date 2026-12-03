@@ -1,21 +1,27 @@
 package websocket;
 
 import com.google.gson.Gson;
+import dataaccess.AuthDataAccess;
 import dataaccess.GameDataAccess;
 import exception.DataAccessException;
 import io.javalin.websocket.*;
+import model.AuthData;
 import model.GameData;
 import websocket.commands.UserGameCommand;
 import websocket.messages.LoadGame;
+import websocket.messages.NotificationMessage;
 import websocket.messages.ServerMessage;
+import org.eclipse.jetty.websocket.api.Session;
 
 public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsCloseHandler {
 
     private final ConnectionManger connections = new ConnectionManger();
     private GameDataAccess gameData;
+    private AuthDataAccess authData;
 
-    public WebSocketHandler(GameDataAccess gameData) {
+    public WebSocketHandler(GameDataAccess gameData, AuthDataAccess authData) {
         this.gameData = gameData;
+        this.authData = authData;
     }
 
     @Override
@@ -31,15 +37,58 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
     }
 
     @Override
-    public void handleMessage(WsMessageContext context) {
+    public void handleMessage(WsMessageContext context) throws Exception{
         UserGameCommand command = new Gson().fromJson(context.message(), UserGameCommand.class);
+        if (command.getCommandType() == UserGameCommand.CommandType.CONNECT) {
+            System.out.print("found user game command");
+            LoadGame message = connect(command, context.session);
+        }
     }
 
-    public LoadGame connect(UserGameCommand command) throws DataAccessException {
-        GameData data = gameData.getGame(command.getGameID());
-        LoadGame message = new LoadGame(ServerMessage.ServerMessageType.LOAD_GAME, data.game());
-        return message;
+//for later connections.broadcast
+    public LoadGame connect(UserGameCommand command, Session session) throws Exception {
+        try {
+//            System.out.println("in connecct");
+            GameData data = gameData.getGame(command.getGameID());
+            connections.add(data.gameID(), session);
+            LoadGame loadGame = new LoadGame(ServerMessage.ServerMessageType.LOAD_GAME, data.game());
+            AuthData userAuth = authData.getAuth(command.getAuthToken());
+            String message = connectMessageHelper(command.getGameID(), userAuth.username());
+//            System.out.println("checking the following message: "+ message);
+            if (message != null && !message.isEmpty()) {
+//                System.out.print("broadcasting");
+                NotificationMessage nMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION,
+                        message);
+                connections.broadcastToGame(data.gameID(), nMessage);
+                return loadGame;
+            }
+//            System.out.println("NOT broadcasting");
+            return loadGame;
+        }
+        catch (Exception e) {
+            System.out.println("error in connect in WebSocketHandler: "+ e);
+            return null;
+        }
+    }
 
+    public String connectMessageHelper(int gameID, String username) throws DataAccessException {
+        try {
+            GameData game = gameData.getGame(gameID);
+            if (game.whiteUsername() != null && game.whiteUsername().equals(username)) {
+//                System.out.println("white connecting");
+                return "white";
+            }
+            if (game.blackUsername() != null && game.blackUsername().equals(username)) {
+//                System.out.println("black connecting");
+                return "black";
+            }
+//            System.out.println("joining as an observer");
+            return "null";
+        }
+        catch (Exception e) {
+//            System.out.print("could not find connecting player color: " + e);
+        }
+        return null;
     }
 
 

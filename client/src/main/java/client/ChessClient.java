@@ -108,10 +108,11 @@ public class ChessClient  {
                         DataAccessException.Code.BadRequest);
             }
             int gameID = Integer.parseInt(params[0]);
-            ChessMove move = new ChessMove(new ChessPosition(0,0), new ChessPosition(1,1), null);
             UserGameCommand connectCommand = new UserGameCommand(UserGameCommand.CommandType.CONNECT, sessionAuthToken, gameID );
-
+            ws.sendGameCommand(connectCommand);
+            return "connected";
         }
+        return "error, failed to connect, try to signin in first";
     }
 
 
@@ -295,6 +296,6 @@ public class ChessClient  {
     }
 
     public boolean isInGameplay() {
-        return (gameID == null);
+        return !(gameID == null);
     }
 }
