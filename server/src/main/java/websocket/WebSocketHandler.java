@@ -104,13 +104,14 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         String message = username +" has resigned";
         NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, message);
         String json = new Gson().toJson(nm);
-        System.out.println("broadcasting resign message");
         connections.broadcastToGame(gameID, json, session);
         session.getRemote().sendString(json);
+        gameData.updateChessGame(game, gameID);
     }
 
     public boolean checkGameFinished(ChessGame game, Session session) throws Exception{
         if (game.finished) {
+            System.out.print("sending game is finished error message");
             ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR,
                     "game is finished");
             String emString = new Gson().toJson(em);

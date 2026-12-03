@@ -183,4 +183,19 @@ public class DatabaseGameData implements GameDataAccess {
         catch (SQLException ex) { throw new DataAccessException("Error in updating chess game" + ex, DataAccessException.Code.OtherError);
         }
     }
+
+    public void updateChessGame(ChessGame newChessGame, int gameID) throws DataAccessException  {
+        try (Connection connection = DatabaseManager.getConnection()) {
+
+            try (var preparedStatement = connection.prepareStatement(
+                    "UPDATE GameData SET chessGame=(?) WHERE gameID = (?)")) {
+                preparedStatement.setString(1, chessGameToString(newChessGame));
+                preparedStatement.setInt(2, gameID);
+                preparedStatement.executeUpdate();
+                return;
+            }
+        }
+        catch (SQLException ex) { throw new DataAccessException("Error in updating chess game" + ex, DataAccessException.Code.OtherError);
+        }
+    }
 }

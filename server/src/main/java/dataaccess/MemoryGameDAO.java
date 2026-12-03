@@ -71,6 +71,11 @@ public class MemoryGameDAO implements GameDataAccess {
         }
     }
     public void makeMove(int gameID, ChessMove move) throws DataAccessException {
+        System.out.println("!!!!!!!!!!!! ---------- NOT MADE ---- makeMOVE IN MEMORYDAO");
+        return;
+    }
+
+    public void updateChessGame(ChessGame newChessGame, int gameID) throws DataAccessException {
         System.out.println("!!!!!!!!!!!! ---------- NOT MADE ---- UPDATE GAME IN MEMORYDAO");
         return;
     }

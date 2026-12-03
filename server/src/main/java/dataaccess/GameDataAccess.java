@@ -19,4 +19,6 @@ public interface GameDataAccess {
 
     void joinGame(int gameID, ChessGame.TeamColor playerColor, String newUsername) throws DataAccessException;
     void makeMove(int gameID, ChessMove move) throws DataAccessException;
+
+    void updateChessGame(ChessGame newChessGame, int gameID) throws DataAccessException;
 }
