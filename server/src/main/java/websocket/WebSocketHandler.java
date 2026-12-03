@@ -50,7 +50,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         if (command.getCommandType() == UserGameCommand.CommandType.CONNECT) {
             connect(command, context.session);
         }
-        if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
+        else if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
 //            System.out.println("testing" + context.message());
             MakeMoveCommand moveCommand = new Gson().fromJson(context.message(), MakeMoveCommand.class);
 //            System.out.println(moveCommand.getClass());
@@ -58,6 +58,9 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 //            System.out.println("testing2:" + moveCommand.getMove().toString());
             makeMove(moveCommand, context.session);
             return;
+        }
+        else if (command.getCommandType() == UserGameCommand.CommandType.RESIGN) {
+
         }
     }
 
@@ -90,16 +93,31 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         }
     }
 
+    public void Resign(Session session, int gameID) throws Exception{
+        GameData data = gameData.getGame(gameID);
+        ChessGame game = data.game();
+    }
+
+    public boolean checkGameFinished(ChessGame game, Session session) throws Exception{
+        if (game.finished) {
+            ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR,
+                    "game is finished, can't make move");
+            String emString = new Gson().toJson(em);
+            session.getRemote().sendString(emString);
+            return true;
+        }
+        return false;
+    }
     public void makeMove(MakeMoveCommand command, Session session) throws Exception {
         GameData oldGameData = gameData.getGame(command.getGameID());
         ChessGame oldGame = oldGameData.game();
         try {
-            if (oldGame.finished) {
-                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "game is finished, can't make move");
-                String emString = new Gson().toJson(em);
-                session.getRemote().sendString(emString);
-                return;
-            }
+            if (checkGameFinished(oldGame, session)) {return;}
+//            if (oldGame.finished) {
+//                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "game is finished, can't make move");
+//                String emString = new Gson().toJson(em);
+//                session.getRemote().sendString(emString);
+//                return;
             // make the move
             oldGame.makeMove(command.getMove());
             gameData.makeMove(oldGameData.gameID(), command.getMove());
@@ -154,8 +172,6 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             session.getRemote().sendString(json);
             connections.broadcastToGame(gameID, json, session);
         }
-//            System.out.println("sending game over message");
-
         }
 
     public String connectMessageHelper(int gameID, String username) throws DataAccessException {
