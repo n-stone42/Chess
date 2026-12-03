@@ -51,6 +51,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             connect(command, context.session);
         }
         else if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
+            if (!authrizedForCommand(command, context.session)) {return;}
 //            System.out.println("testing" + context.message());
             MakeMoveCommand moveCommand = new Gson().fromJson(context.message(), MakeMoveCommand.class);
 //            System.out.println(moveCommand.getClass());
@@ -60,6 +61,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             return;
         }
         else if (command.getCommandType() == UserGameCommand.CommandType.RESIGN) {
+            if (!authrizedForCommand(command, context.session)) {return;}
             AuthData userAuth = authData.getAuth(command.getAuthToken());
             resign(context.session, command.getGameID(), userAuth.username());
         }
@@ -227,6 +229,45 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             session.getRemote().sendString(output);
             return false;
         }
+        return true;
+    }
+
+    public boolean authrizedForCommand(UserGameCommand command, Session session) throws Exception {
+        String authToken = command.getAuthToken();
+        int gameID = command.getGameID();
+        GameData data = gameData.getGame(gameID);
+        String whitePlayer = data.whiteUsername();
+        String blackPlayer = data.blackUsername();
+        String reqesingUser = authData.getAuth(authToken).username();
+
+        if (!(reqesingUser.equals(whitePlayer) || reqesingUser.equals(blackPlayer))) {
+            System.out.println("Observer trying to do something");
+            ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "observer can't request action");
+            String json = new Gson().toJson(em);
+            session.getRemote().sendString(json);
+            return false;
+
+        }
+
+//        if (reqesingUser.equals(whitePlayer) || reqesingUser.equals(blackPlayer)) {
+//            if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
+//                    ChessGame game = data.game();
+//                    if (reqesingUser.equals(whitePlayer)  && game.getTeamTurn() == ChessGame.TeamColor.WHITE) {
+//                        return true;
+//                    }
+//                    if (reqesingUser.equals(blackPlayer)  && game.getTeamTurn() == ChessGame.TeamColor.BLACK) {
+//                        return true;
+//                    }
+//
+//                //making move for opponet
+//                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "can't make move for opponet");
+//                String json = new Gson().toJson(em);
+//                session.getRemote().sendString(json);
+//                return false;
+//            }
+//
+//            return true;
+//        }
         return true;
     }
 
