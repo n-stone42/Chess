@@ -246,28 +246,24 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             String json = new Gson().toJson(em);
             session.getRemote().sendString(json);
             return false;
-
         }
 
-//        if (reqesingUser.equals(whitePlayer) || reqesingUser.equals(blackPlayer)) {
-//            if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
-//                    ChessGame game = data.game();
-//                    if (reqesingUser.equals(whitePlayer)  && game.getTeamTurn() == ChessGame.TeamColor.WHITE) {
-//                        return true;
-//                    }
-//                    if (reqesingUser.equals(blackPlayer)  && game.getTeamTurn() == ChessGame.TeamColor.BLACK) {
-//                        return true;
-//                    }
-//
-//                //making move for opponet
-//                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "can't make move for opponet");
-//                String json = new Gson().toJson(em);
-//                session.getRemote().sendString(json);
-//                return false;
-//            }
-//
-//            return true;
-//        }
+        if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
+                    ChessGame game = data.game();
+                    if (reqesingUser.equals(whitePlayer)  && game.getTeamTurn() == ChessGame.TeamColor.WHITE) {
+                        return true;
+                    }
+                    if (reqesingUser.equals(blackPlayer)  && game.getTeamTurn() == ChessGame.TeamColor.BLACK) {
+                        return true;
+                    }
+
+                //making move for opponet
+                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "can't make move for opponet");
+                String json = new Gson().toJson(em);
+                session.getRemote().sendString(json);
+                return false;
+            }
+
         return true;
     }
 
