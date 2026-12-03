@@ -44,35 +44,4 @@ public class ServerMessage {
     }
 
 }
-    class LoadGame extends ServerMessage {
-        private final ChessGame game;
-        public LoadGame(ServerMessage.ServerMessageType type, ChessGame game) {
-            super(type);
-            this.game = game;
-        }
-        public ChessGame getGame() {
-            return game;
-        }
-    }
 
-class ErrorMessage extends ServerMessage {
-    private final String errorMessage;
-    public ErrorMessage(ServerMessage.ServerMessageType type, String errorMessage) {
-        super(type);
-        this.errorMessage= errorMessage;
-    }
-    public String getMessage() {
-        return errorMessage;
-    }
-}
-
-class NotificationMessage extends ServerMessage {
-    private final String message;
-    public NotificationMessage(ServerMessage.ServerMessageType type, String message) {
-        super(type);
-        this.message= message;
-    }
-    public String getMessage() {
-        return message;
-    }
-}

@@ -1,6 +1,8 @@
 package client;
 
 
+import chess.ChessMove;
+import chess.ChessPosition;
 import gamerecord.CreateGameRequest;
 import gamerecord.CreateGameResult;
 import gamerecord.JoinGameResult;
@@ -10,6 +12,7 @@ import chess.ChessBoard;
 import chess.ChessGame;
 import exception.DataAccessException;
 import model.ModifiedGameData;
+import websocket.commands.UserGameCommand;
 
 import javax.management.Notification;
 import java.util.ArrayList;
@@ -20,6 +23,7 @@ import java.util.Scanner;
 public class ChessClient  {
 
     private String sessionAuthToken;
+    private Integer gameID;
     private ServerFacade serverFacade;
     private DrawBoard drawBoard = new DrawBoard();
     private final WebSocketConnector ws;
@@ -62,6 +66,9 @@ public class ChessClient  {
         if (isSignedIn()) {
             return "[logged in] >>>: ";
         }
+        if (isInGameplay()) {
+            return "gameplay >>>: ";
+        }
         return "[logged out] >>>: ";
     }
 
@@ -86,7 +93,7 @@ public class ChessClient  {
                 case "create" -> createGame(params);
                 case "join" -> joinGame(params);
                 case "observe" -> viewGame(params);
-                case "connect" -> sendMessage(); //TODO
+                case "connect" -> connect(params);
                     //connect, make move, leave, resign
             };
         } catch (Exception exception) {
@@ -94,14 +101,19 @@ public class ChessClient  {
         }
     }
 
-    public String sendMessage() throws Exception{
-        ws.send("testing connect");
-        return "sent message";
+    public String connect(String[] params) throws Exception{
+        if (isSignedIn()) {
+            if (params.length != 1) {
+                throw new DataAccessException("Error finding parameters expected gameID",
+                        DataAccessException.Code.BadRequest);
+            }
+            int gameID = Integer.parseInt(params[0]);
+            ChessMove move = new ChessMove(new ChessPosition(0,0), new ChessPosition(1,1), null);
+            UserGameCommand connectCommand = new UserGameCommand(UserGameCommand.CommandType.CONNECT, sessionAuthToken, gameID );
+
+        }
     }
 
-    public void connect(String parmas) {
-
-    }
 
     public String help() {
         if (!isSignedIn()) {
@@ -111,6 +123,19 @@ public class ChessClient  {
                 help
                 quit""";
         }
+
+        if (gameID !=null) {
+            return """
+            gameplay
+            redraw chess board - given new chess board
+            leave - leave game
+            make move - input chess move
+            reign - resign chess game
+            highlight legal moves - select piece to highlight legal moves
+            help - list possible commands
+            """;
+        }
+
         return """
                 create <GameName> - create a new chess game
                 list - list chess games
@@ -118,6 +143,13 @@ public class ChessClient  {
                 observe <GameID> - to watch a Chess game
                 logout  - logs out current user
                 quit - quits program
+                
+                gameplay
+                redraw chess board - given new chess board
+                leave - leave game
+                make move - input chess move
+                reign - resign chess game
+                highlight legal moves - select piece to highlight legal moves
                 help - list possible commands
                 """;
     }
@@ -260,5 +292,9 @@ public class ChessClient  {
         } catch (NumberFormatException exception) {
             throw new DataAccessException("Error : expected number for gameID, got " + params[0],
                     DataAccessException.Code.BadRequest);}
+    }
+
+    public boolean isInGameplay() {
+        return (gameID == null);
     }
 }

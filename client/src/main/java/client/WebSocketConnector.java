@@ -4,8 +4,10 @@ import com.google.gson.Gson;
 import com.sun.nio.sctp.NotificationHandler;
 import exception.DataAccessException;
 import jakarta.websocket.*;
+import websocket.commands.UserGameCommand;
 import websocket.messages.ServerMessage;
 import java.net.URI;
+import com.google.gson.Gson;
 
 public class WebSocketConnector extends Endpoint {
     Session session;
@@ -35,16 +37,18 @@ public class WebSocketConnector extends Endpoint {
         System.out.println("in WS connector");
         this.session.getBasicRemote().sendText(message);
     }
+
+
     @Override
     public void onOpen(Session session, EndpointConfig endpointConfig) {
         return;
     }
 
-    //messages sent connect, make_move, leave and resign
-
-    //create a helper function to send the messages
-
-    //create a function for each
+    public void sendGameCommand(UserGameCommand command) throws Exception{
+        Gson gson = new Gson();
+        String message = gson.toJson(command);
+        send(message);
+    }
 
     //create a helper function to JSON serlize each message
 

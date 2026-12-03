@@ -73,4 +73,8 @@ public class GameService {
         }
         throw new DataAccessException("Error: authToken not verfied", DataAccessException.Code.OtherError); // changed 11-7
     }
+
+    public GameData getGameData(Integer gameID) throws DataAccessException {
+        return gameData.getGame(gameID);
+    }
 }

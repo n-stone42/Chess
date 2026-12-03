@@ -24,7 +24,7 @@ public class Server {
     DatabaseGameData gameData = new DatabaseGameData();
     DatabaseUserData userData = new DatabaseUserData();
 
-    private final WebSocketHandler webSocketHandler = new WebSocketHandler();
+    private final WebSocketHandler webSocketHandler = new WebSocketHandler(gameData);
 
     //the Serevices
     ClearService clearService = new ClearService(userData, gameData, authData);

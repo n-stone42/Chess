@@ -4,20 +4,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 5- commit after passoff changes">
-      <change afterPath="$PROJECT_DIR$/client/src/main/java/client/MessageObserver.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server/src/main/java/websocket/ConnectionManger.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server/src/test/java/passoff/server/server/TestFactory.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server/src/test/java/passoff/server/server/WebSocketTests.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/commands/UserGameCommand.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/messages/ServerMessage.java" afterDir="false" />
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - basic webSocket pipeline working">
+      <change afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/commands/MakeMoveCommand.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/messages/ErrorMessage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/messages/LoadGame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/messages/NotificationMessage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/client.iml" beforeDir="false" afterPath="$PROJECT_DIR$/client/client.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/server.iml" beforeDir="false" afterPath="$PROJECT_DIR$/server/server.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/production/client/client/ChessClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ChessClient.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/server/src/main/java/server/Server.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/server/Server.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/main/java/service/GameService.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/service/GameService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/main/java/websocket/commands/UserGameCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/commands/UserGameCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/main/java/websocket/messages/ServerMessage.java" beforeDir="false" afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/messages/ServerMessage.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,61 +76,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="7.876822622330473E-61" />
-      <entry key="MS500" value="9.539359056727113E-13" />
-      <entry key="S2" value="0.0011446775077823474" />
-      <entry key="S5" value="0.09923012521271887" />
-      <entry key="S10" value="0.5047684077347661" />
-      <entry key="S30" value="1.6210842569315596" />
-      <entry key="S60" value="2.2180576677899175" />
-      <entry key="M2" value="2.928244185919516" />
-      <entry key="M5" value="5.696079609030082" />
-      <entry key="M10" value="10.487939603062461" />
-      <entry key="M15" value="14.904655140318471" />
-      <entry key="M30" value="25.79289799939806" />
-      <entry key="H1" value="39.58087173812672" />
-      <entry key="H2" value="52.89142614389907" />
-      <entry key="H4" value="66.6486956169963" />
-      <entry key="D1" value="470.6545894891396" />
-      <entry key="W1" value="3500.118415595892" />
+      <entry key="MS100" value="0.002122529028371207" />
+      <entry key="MS500" value="0.2919918486532795" />
+      <entry key="S2" value="0.7350936683494697" />
+      <entry key="S5" value="0.8842934262790131" />
+      <entry key="S10" value="0.9529966649473748" />
+      <entry key="S30" value="1.403963955049959" />
+      <entry key="S60" value="2.1914592340594896" />
+      <entry key="M2" value="3.3544368679866503" />
+      <entry key="M5" value="6.301669510216375" />
+      <entry key="M10" value="10.933623761473317" />
+      <entry key="M15" value="16.029420284264404" />
+      <entry key="M30" value="32.9718862542633" />
+      <entry key="H1" value="64.88290155472967" />
+      <entry key="H2" value="109.4128287267283" />
+      <entry key="H4" value="155.60986513601182" />
+      <entry key="D1" value="575.0079827719165" />
+      <entry key="W1" value="3605.8675777463754" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0000005477420593" />
-      <entry key="MS500" value="1.0564169271641375" />
-      <entry key="S2" value="1.6921353975454188" />
-      <entry key="S5" value="2.815079926000456" />
-      <entry key="S10" value="3.9919917811063943" />
-      <entry key="S30" value="5.6185235351234795" />
-      <entry key="S60" value="6.260507714870454" />
-      <entry key="M2" value="6.929911480589338" />
-      <entry key="M5" value="8.991332568628364" />
-      <entry key="M10" value="11.283158784549988" />
-      <entry key="M15" value="12.748016672632263" />
-      <entry key="M30" value="15.542754877963754" />
-      <entry key="H1" value="18.505212964144672" />
-      <entry key="H2" value="21.055324588927338" />
-      <entry key="H4" value="23.8270419698517" />
-      <entry key="D1" value="161.7433937630948" />
-      <entry key="W1" value="1259.8397996362191" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0003035033371348" />
+      <entry key="S2" value="1.1319899510099927" />
+      <entry key="S5" value="1.444852819062978" />
+      <entry key="S10" value="1.6669728773068497" />
+      <entry key="S30" value="1.8737169155182678" />
+      <entry key="S60" value="1.9375743710959974" />
+      <entry key="M2" value="2.0591839957387505" />
+      <entry key="M5" value="2.8050524171924374" />
+      <entry key="M10" value="4.67462586043605" />
+      <entry key="M15" value="7.1841180018653" />
+      <entry key="M30" value="15.230667037335671" />
+      <entry key="H1" value="28.139331790884775" />
+      <entry key="H2" value="43.71177241538269" />
+      <entry key="H4" value="58.241403181464776" />
+      <entry key="D1" value="200.1599849014129" />
+      <entry key="W1" value="1297.5605659224998" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.003472041724344434" />
-      <entry key="MS500" value="0.3262115348505233" />
-      <entry key="S2" value="1.092221580545074" />
-      <entry key="S5" value="2.322552298621484" />
-      <entry key="S10" value="3.9748780234823795" />
-      <entry key="S30" value="6.941922790687085" />
-      <entry key="S60" value="8.3033782551347" />
-      <entry key="M2" value="9.75933810359318" />
-      <entry key="M5" value="14.635216534608405" />
-      <entry key="M10" value="21.735658511408836" />
-      <entry key="M15" value="27.62380748617454" />
-      <entry key="M30" value="41.314952238729624" />
-      <entry key="H1" value="58.0717388238907" />
-      <entry key="H2" value="73.93763001566197" />
-      <entry key="H4" value="90.470188996405" />
-      <entry key="D1" value="632.3923441663786" />
-      <entry key="W1" value="4759.951521973219" />
+      <entry key="MS100" value="0.01849244981331045" />
+      <entry key="MS500" value="0.5816687257850575" />
+      <entry key="S2" value="1.5184063390172182" />
+      <entry key="S5" value="2.133227040855856" />
+      <entry key="S10" value="2.5036484925685882" />
+      <entry key="S30" value="3.225694418803759" />
+      <entry key="S60" value="4.094653497922797" />
+      <entry key="M2" value="5.3902899621328375" />
+      <entry key="M5" value="9.090808317046108" />
+      <entry key="M10" value="15.592681968748094" />
+      <entry key="M15" value="23.195818821355775" />
+      <entry key="M30" value="48.18081661170702" />
+      <entry key="H1" value="93.00032893728415" />
+      <entry key="H2" value="153.10663268913666" />
+      <entry key="H4" value="213.83881610470962" />
+      <entry key="D1" value="775.1609653425638" />
+      <entry key="W1" value="4903.421263815501" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -333,7 +333,7 @@
       <recent name="service" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.ClientMain">
+  <component name="RunManager" selected="Application.ServerMain">
     <configuration name="ClientMain" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="client.ClientMain" />
       <module name="client" />
@@ -406,8 +406,8 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.ClientMain" />
         <item itemvalue="Application.ServerMain" />
+        <item itemvalue="Application.ClientMain" />
         <item itemvalue="JUnit.ServerFacadeTests" />
         <item itemvalue="JUnit.All in client" />
         <item itemvalue="JUnit.passoff.chess in shared" />
@@ -448,7 +448,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="phase 5- removed delete tables functions" />
     <MESSAGE value="phase 5- added in same error handleing as eariler today" />
     <MESSAGE value="phase 5- positive Logout working" />
     <MESSAGE value="phase 5- make game tests working" />
@@ -473,7 +472,8 @@
     <MESSAGE value="phase 5- fixing what port to run on" />
     <MESSAGE value="phase 5- better error messages" />
     <MESSAGE value="phase 5- commit after passoff changes" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 5- commit after passoff changes" />
+    <MESSAGE value="phase 6 - basic webSocket pipeline working" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - basic webSocket pipeline working" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -504,6 +504,12 @@
           <url>file://$PROJECT_DIR$/server/src/test/java/passoff/server/server/WebSocketTests.java</url>
           <line>65</line>
           <option name="timeStamp" value="155" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="NONE" type="java-line">
+          <url>file://$PROJECT_DIR$/client/src/main/java/client/ServerFacade.java</url>
+          <line>88</line>
+          <placement>INTER_LINE</placement>
+          <option name="timeStamp" value="164" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/server/src/main/java/dataaccess/MemoryAuthDAO.java</url>
