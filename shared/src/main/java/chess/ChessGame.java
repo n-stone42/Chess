@@ -16,6 +16,7 @@ public class ChessGame {
 
     private TeamColor turn;
     private ChessBoard myBoard = new ChessBoard();
+    public boolean  finished = false;
 
 
     public ChessGame() {
@@ -23,6 +24,10 @@ public class ChessGame {
         this.myBoard = myBoard;
         myBoard.resetBoard();
         turn = TeamColor.WHITE;
+    }
+
+    public void setGameAsfinished() {
+        finished = true;
     }
 
     public ChessGame(ChessBoard board, TeamColor newTurn) {

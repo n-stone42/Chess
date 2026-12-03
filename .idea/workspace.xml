@@ -4,18 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - connect connect with bad game ID passing">
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - passing some make move tests, more to go">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/service/GameService$JoinGameResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/service/GameService$JoinGameResult.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/service/GameService.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/service/GameService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseGameData.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseGameData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/GameDataAccess.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/GameDataAccess.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/MemoryGameDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/MemoryGameDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/service/GameService.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/service/GameService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/websocket/ConnectionManger.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/websocket/ConnectionManger.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shared/src/main/java/websocket/commands/MakeMoveCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/shared/src/main/java/websocket/commands/MakeMoveCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shared/src/main/java/chess/ChessGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/shared/src/main/java/chess/ChessGame.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,61 +66,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000000000002" />
-      <entry key="MS500" value="1.0011581969688148" />
-      <entry key="S2" value="1.2412798546323551" />
-      <entry key="S5" value="1.8960212767158495" />
-      <entry key="S10" value="2.5502920899001955" />
-      <entry key="S30" value="3.6698758792756374" />
-      <entry key="S60" value="4.567861886001369" />
-      <entry key="M2" value="5.727704416146641" />
-      <entry key="M5" value="9.592196812937143" />
-      <entry key="M10" value="18.286043640550872" />
-      <entry key="M15" value="29.212007414459805" />
-      <entry key="M30" value="69.04689127298008" />
-      <entry key="H1" value="146.30339793593677" />
-      <entry key="H2" value="264.21151332699407" />
-      <entry key="H4" value="411.6543697809693" />
-      <entry key="D1" value="992.6100015156767" />
-      <entry key="W1" value="4062.4704978871337" />
+      <entry key="MS100" value="1.0001824767149212" />
+      <entry key="MS500" value="1.1787481232952113" />
+      <entry key="S2" value="1.6502200732742403" />
+      <entry key="S5" value="1.8418295165463006" />
+      <entry key="S10" value="1.9175126796055522" />
+      <entry key="S30" value="1.9738278528718358" />
+      <entry key="S60" value="2.109347294208172" />
+      <entry key="M2" value="3.0969008038279617" />
+      <entry key="M5" value="9.526023956727212" />
+      <entry key="M10" value="22.66213879502137" />
+      <entry key="M15" value="32.947534191666264" />
+      <entry key="M30" value="50.16179854439222" />
+      <entry key="H1" value="63.37336514394583" />
+      <entry key="H2" value="84.61071338421267" />
+      <entry key="H4" value="169.82467380956797" />
+      <entry key="D1" value="862.5356843688182" />
+      <entry key="W1" value="4012.8986549195192" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="7.167010094389453E-120" />
-      <entry key="MS500" value="1.482748875124583E-24" />
-      <entry key="S2" value="1.1048216608798265E-6" />
-      <entry key="S5" value="0.004423017952304765" />
-      <entry key="S10" value="0.08114408929466445" />
-      <entry key="S30" value="0.6722495396266209" />
-      <entry key="S60" value="1.3545904230411518" />
-      <entry key="M2" value="2.3496010403651657" />
-      <entry key="M5" value="4.48400809900986" />
-      <entry key="M10" value="9.014554416780504" />
-      <entry key="M15" value="15.544862365190626" />
-      <entry key="M30" value="38.8291651896828" />
-      <entry key="H1" value="76.49239923766807" />
-      <entry key="H2" value="124.26882014714447" />
-      <entry key="H4" value="178.1882229157827" />
-      <entry key="D1" value="378.2550450322863" />
-      <entry key="W1" value="1487.4648792087387" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="8.524794055429504E-203" />
+      <entry key="S2" value="3.6598073605070287E-51" />
+      <entry key="S5" value="1.0858292872698485E-20" />
+      <entry key="S10" value="1.9925608987662676E-10" />
+      <entry key="S30" value="0.0016393088392712809" />
+      <entry key="S60" value="0.09034412393511823" />
+      <entry key="M2" value="0.7353125526779424" />
+      <entry key="M5" value="4.376952866313922" />
+      <entry key="M10" value="11.555504344470387" />
+      <entry key="M15" value="17.250322587758518" />
+      <entry key="M30" value="26.926431796361243" />
+      <entry key="H1" value="34.41012605434034" />
+      <entry key="H2" value="44.87972651886326" />
+      <entry key="H4" value="80.85096263566636" />
+      <entry key="D1" value="337.8877998105693" />
+      <entry key="W1" value="1479.05160029012" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.9856900872191984E-5" />
-      <entry key="MS500" value="0.11583804121959604" />
-      <entry key="S2" value="0.8192273915583996" />
-      <entry key="S5" value="1.6798913272693559" />
-      <entry key="S10" value="2.478411455097561" />
-      <entry key="S30" value="4.244477003815261" />
-      <entry key="S60" value="5.852909142364594" />
-      <entry key="M2" value="8.029162964890636" />
-      <entry key="M5" value="14.038718875641647" />
-      <entry key="M10" value="27.259081851690915" />
-      <entry key="M15" value="44.70947250168503" />
-      <entry key="M30" value="107.81920558496468" />
-      <entry key="H1" value="222.7391785030019" />
-      <entry key="H2" value="388.4318701241141" />
-      <entry key="H4" value="589.8060651688348" />
-      <entry key="D1" value="1370.8516424000645" />
-      <entry key="W1" value="5549.927522032371" />
+      <entry key="MS100" value="2.0961070503156036E-4" />
+      <entry key="MS500" value="0.18865647291810358" />
+      <entry key="S2" value="0.9190888211885226" />
+      <entry key="S5" value="1.4314792009888542" />
+      <entry key="S10" value="1.6851486029608114" />
+      <entry key="S30" value="1.890916574665248" />
+      <entry key="S60" value="2.1532012282296122" />
+      <entry key="M2" value="3.7965376677992904" />
+      <entry key="M5" value="13.858187776722493" />
+      <entry key="M10" value="34.16186852716149" />
+      <entry key="M15" value="50.142374861247305" />
+      <entry key="M30" value="77.04472576953953" />
+      <entry key="H1" value="97.75561690480673" />
+      <entry key="H2" value="129.472319838069" />
+      <entry key="H4" value="250.659136975871" />
+      <entry key="D1" value="1200.4115765848314" />
+      <entry key="W1" value="5491.942463608101" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -276,6 +268,7 @@
     "JUnit.WebSocketTests.connectGood.executor": "Run",
     "JUnit.WebSocketTests.connectSingleUser.executor": "Run",
     "JUnit.WebSocketTests.executor": "Run",
+    "JUnit.WebSocketTests.invalidMoveGameOver.executor": "Run",
     "JUnit.WebSocketTests.validMove.executor": "Run",
     "JUnit.chess in shared.executor": "Run",
     "JUnit.dataaccess.sql in server.executor": "Run",
@@ -337,7 +330,7 @@
       <recent name="service" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.WebSocketTests">
+  <component name="RunManager" selected="JUnit.WebSocketTests.invalidMoveGameOver">
     <configuration name="WebSocketTests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="server" />
       <extension name="coverage">
@@ -369,22 +362,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="WebSocketTests.connectBadGameID" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="server" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="passoff.server.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="passoff.server" />
-      <option name="MAIN_CLASS_NAME" value="passoff.server.WebSocketTests" />
-      <option name="METHOD_NAME" value="connectBadGameID" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="WebSocketTests.connectGood" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="server" />
       <extension name="coverage">
@@ -396,6 +373,22 @@
       <option name="PACKAGE_NAME" value="passoff.server" />
       <option name="MAIN_CLASS_NAME" value="passoff.server.WebSocketTests" />
       <option name="METHOD_NAME" value="connectGood" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="WebSocketTests.invalidMoveGameOver" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="server" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="passoff.server.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="passoff.server" />
+      <option name="MAIN_CLASS_NAME" value="passoff.server.WebSocketTests" />
+      <option name="METHOD_NAME" value="invalidMoveGameOver" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -420,17 +413,17 @@
     <list>
       <item itemvalue="JUnit.WebSocketTests" />
       <item itemvalue="JUnit.WebSocketTests.connectBadAuthToken" />
-      <item itemvalue="JUnit.WebSocketTests.connectBadGameID" />
       <item itemvalue="JUnit.WebSocketTests.connectGood" />
+      <item itemvalue="JUnit.WebSocketTests.invalidMoveGameOver" />
       <item itemvalue="JUnit.WebSocketTests.validMove" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="JUnit.WebSocketTests.invalidMoveGameOver" />
         <item itemvalue="JUnit.WebSocketTests" />
         <item itemvalue="JUnit.WebSocketTests.validMove" />
         <item itemvalue="JUnit.WebSocketTests.connectGood" />
         <item itemvalue="JUnit.WebSocketTests.connectBadAuthToken" />
-        <item itemvalue="JUnit.WebSocketTests.connectBadGameID" />
       </list>
     </recent_temporary>
   </component>
@@ -468,7 +461,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="phase 5- negative join game" />
     <MESSAGE value="phase 5- help and quit working" />
     <MESSAGE value="phase 5- login, logout and register" />
     <MESSAGE value="phase 5- list and create game" />
@@ -493,7 +485,8 @@
     <MESSAGE value="phase 6 - more progress, tests in the right spot now" />
     <MESSAGE value="phase 6 - connect 1 user test passing" />
     <MESSAGE value="phase 6 - connect connect with bad game ID passing" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - connect connect with bad game ID passing" />
+    <MESSAGE value="phase 6 - passing some make move tests, more to go" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - passing some make move tests, more to go" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -509,6 +502,10 @@
         <breakpoint enabled="true" type="java-exception">
           <properties class="java.lang.NullPointerException" package="java.lang" />
           <option name="timeStamp" value="148" />
+        </breakpoint>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="passoff.exception.TestException" package="passoff.exception" />
+          <option name="timeStamp" value="176" />
         </breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java</url>

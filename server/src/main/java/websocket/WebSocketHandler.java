@@ -90,10 +90,16 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         }
     }
 
-    public void makeMove(MakeMoveCommand command, Session session) throws  Exception {
+    public void makeMove(MakeMoveCommand command, Session session) throws Exception {
         GameData oldGameData = gameData.getGame(command.getGameID());
         ChessGame oldGame = oldGameData.game();
         try {
+            if (oldGame.finished) {
+                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "game is finished, can't make move");
+                String emString = new Gson().toJson(em);
+                session.getRemote().sendString(emString);
+                return;
+            }
             // make the move
             oldGame.makeMove(command.getMove());
             gameData.makeMove(oldGameData.gameID(), command.getMove());
@@ -109,7 +115,13 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "the following move was made" + moveAsString);
             String nmAsJson = new Gson().toJson(nm);
             connections.broadcastToGame(command.getGameID(), nmAsJson, session);
+
+            // see if game ended and brodcast
+            checkEndCondtion(oldGame, session, command.getGameID());
+
+
         }
+
         catch (Exception e) {
             ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "Invalid move");
             String output = new Gson().toJson(em);
@@ -118,6 +130,33 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         }
 
     }
+    public void checkEndCondtion(ChessGame game, Session session, int gameID) throws Exception{
+        //broadcast to ALL
+        NotificationMessage endMessage;
+        if (game.isInCheckmate(ChessGame.TeamColor.WHITE)) {
+            game.setGameAsfinished();
+            endMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "White is in Checkmate, Black Wins");
+            String json = new Gson().toJson(endMessage);
+            session.getRemote().sendString(json);
+            connections.broadcastToGame(gameID, json, session);
+        }
+        else if (game.isInCheckmate(ChessGame.TeamColor.BLACK)) {
+            game.setGameAsfinished();
+            endMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "Black is in Checkmate, White Wins");
+            String json = new Gson().toJson(endMessage);
+            session.getRemote().sendString(json);
+            connections.broadcastToGame(gameID, json, session);
+        }
+        else if (game.isInStalemate(ChessGame.TeamColor.WHITE) || game.isInStalemate(ChessGame.TeamColor.BLACK)) {
+            game.setGameAsfinished();
+            endMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "stalemate");
+            String json = new Gson().toJson(endMessage);
+            session.getRemote().sendString(json);
+            connections.broadcastToGame(gameID, json, session);
+        }
+//            System.out.println("sending game over message");
+
+        }
 
     public String connectMessageHelper(int gameID, String username) throws DataAccessException {
         try {
