@@ -21,4 +21,5 @@ public interface GameDataAccess {
     void makeMove(int gameID, ChessMove move) throws DataAccessException;
 
     void updateChessGame(ChessGame newChessGame, int gameID) throws DataAccessException;
+    void setUserNull(ChessGame.TeamColor color, int gameID) throws DataAccessException;
 }

@@ -79,4 +79,9 @@ public class MemoryGameDAO implements GameDataAccess {
         System.out.println("!!!!!!!!!!!! ---------- NOT MADE ---- UPDATE GAME IN MEMORYDAO");
         return;
     }
+
+    public void setUserNull(ChessGame.TeamColor color, int gameID) throws DataAccessException {
+        System.out.println("!!!!!!!!!!!! ---------- NOT MADE ---- setUserNull IN MEMORYDAO");
+        return;
+    }
 }

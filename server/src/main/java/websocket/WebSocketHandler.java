@@ -279,6 +279,17 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         connections.broadcastToGame(command.getGameID(),json, session);
         connections.remove(command.getGameID(),session);
 
+        //update the game
+        int gameID = command.getGameID();
+        GameData data = gameData.getGame(gameID);
+        if (username.equals(data.whiteUsername())) {
+            gameData.setUserNull(ChessGame.TeamColor.WHITE, gameID);
+        }
+        else if (username.equals(data.blackUsername())) {
+            gameData.setUserNull(ChessGame.TeamColor.BLACK, gameID);
+        }
+
+
     }
 
 }

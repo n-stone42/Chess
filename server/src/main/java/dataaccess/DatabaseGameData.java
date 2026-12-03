@@ -198,4 +198,29 @@ public class DatabaseGameData implements GameDataAccess {
         catch (SQLException ex) { throw new DataAccessException("Error in updating chess game" + ex, DataAccessException.Code.OtherError);
         }
     }
+
+    public void setUserNull(ChessGame.TeamColor color, int gameID) throws DataAccessException  {
+        try (Connection connection = DatabaseManager.getConnection()) {
+            if (color == ChessGame.TeamColor.WHITE) {
+                try (var preparedStatement = connection.prepareStatement(
+                        "UPDATE GameData SET whiteUser=(?) WHERE gameID = (?)")) {
+                    preparedStatement.setString(1, null);
+                    preparedStatement.setInt(2, gameID);
+                    preparedStatement.executeUpdate();
+                    return;
+                }
+            }
+            else if (color == ChessGame.TeamColor.BLACK) {
+                try (var preparedStatement = connection.prepareStatement(
+                        "UPDATE GameData SET blackUser=(?) WHERE gameID = (?)")) {
+                    preparedStatement.setString(1, null);
+                    preparedStatement.setInt(2, gameID);
+                    preparedStatement.executeUpdate();
+                    return;
+                }
+            }
+        }
+        catch (SQLException ex) { throw new DataAccessException("Error in updating chess game" + ex, DataAccessException.Code.OtherError);
+        }
+    }
 }
