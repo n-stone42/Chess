@@ -162,10 +162,10 @@ public class ChessClient  {
                         "example a 7 a 8 Queen";
             }
             // 0 is move - command is make move
-            int startRow = letterToNumber(params[1]);
-            int startCol = Integer.parseInt(params[2]);
-            int endRow = letterToNumber(params[3]);
-            int endCol = Integer.parseInt(params[4]);
+            int startCol = letterToNumber(params[1]);
+            int startRow = Integer.parseInt(params[2]);
+            int endCol = letterToNumber(params[3]);
+            int endRow = Integer.parseInt(params[4]);
 
             if (startRow == -1 || endRow ==-1 ) {
                 return "could not find letter in row, must be letter a-h";
@@ -183,6 +183,7 @@ public class ChessClient  {
             else {
                 move = new ChessMove(start, end , null);
             }
+            System.out.println("sending move" + move.toString());
             MakeMoveCommand command = new MakeMoveCommand(UserGameCommand.CommandType.MAKE_MOVE, sessionAuthToken, connectionGameID, move);
             ws.sendGameCommand(command);
             return "";
@@ -194,6 +195,7 @@ public class ChessClient  {
         UserGameCommand leaveCommand = new UserGameCommand(UserGameCommand.CommandType.LEAVE, sessionAuthToken, connectionGameID);
         ws.sendGameCommand(leaveCommand);
         connectionGameID = null;
+        userPlayerColor = null;
         return "";
     }
 

@@ -55,7 +55,6 @@ public class DrawBoard {
 
 
     private String getObjectInSquare(ChessBoard board, int row, int col)  {
-        board.resetBoard();
         ChessPiece piece = board.getPiece(new ChessPosition(row,col));
         if (board.getPiece(new ChessPosition(row,col)) == null) {
             return EMPTY;

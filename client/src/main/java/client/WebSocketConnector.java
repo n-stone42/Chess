@@ -35,6 +35,7 @@ public class WebSocketConnector extends Endpoint {
                         cc.displayMessage(nm);
                     }
                     if (base.getServerMessageType() == ServerMessage.ServerMessageType.LOAD_GAME) {
+
                         LoadGame lg = new Gson().fromJson(message, LoadGame.class);
                         cc.displayMessage(lg);
                     }

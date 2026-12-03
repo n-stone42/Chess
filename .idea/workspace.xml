@@ -4,10 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - draw board, resign and leave from client">
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - adding catching the connecting player's color to print board correctly">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/production/client/client/ChessClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ChessClient.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/production/client/client/DrawBoard.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/DrawBoard.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,61 +69,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="6.3178004963E-314" />
-      <entry key="S2" value="5.1427314206051527E-79" />
-      <entry key="S5" value="6.267851430690211E-32" />
-      <entry key="S10" value="4.3766625372917506E-16" />
-      <entry key="S30" value="2.6872988812203016E-5" />
-      <entry key="S60" value="0.01944458429150183" />
-      <entry key="M2" value="0.8118416776184996" />
-      <entry key="M5" value="13.307558980205158" />
-      <entry key="M10" value="43.072993323240524" />
-      <entry key="M15" value="67.06668877341366" />
-      <entry key="M30" value="112.29752839017841" />
-      <entry key="H1" value="175.73208514119045" />
-      <entry key="H2" value="288.4319445882208" />
-      <entry key="H4" value="460.216555266765" />
-      <entry key="D1" value="1313.1919165995923" />
-      <entry key="W1" value="4543.271497582828" />
+      <entry key="MS100" value="1.0000090102589525" />
+      <entry key="MS500" value="1.0979371483686675" />
+      <entry key="S2" value="1.5594185505178637" />
+      <entry key="S5" value="1.79267876637359" />
+      <entry key="S10" value="1.8944416752674655" />
+      <entry key="S30" value="2.3991575607011115" />
+      <entry key="S60" value="3.675911113944442" />
+      <entry key="M2" value="5.95043803033391" />
+      <entry key="M5" value="11.4927767958935" />
+      <entry key="M10" value="25.80116800463348" />
+      <entry key="M15" value="44.296189656261056" />
+      <entry key="M30" value="93.83629484313954" />
+      <entry key="H1" value="167.7014964971691" />
+      <entry key="H2" value="288.7710072387341" />
+      <entry key="H4" value="468.89033028288395" />
+      <entry key="D1" value="1339.445742916967" />
+      <entry key="W1" value="4577.558398457207" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.000000000010148" />
-      <entry key="MS500" value="1.0063303973916766" />
-      <entry key="S2" value="1.3343720108879742" />
-      <entry key="S5" value="2.054787756104652" />
-      <entry key="S10" value="2.7222413709903486" />
-      <entry key="S30" value="3.475503067277921" />
-      <entry key="S60" value="3.7378210269676058" />
-      <entry key="M2" value="4.5022427397134575" />
-      <entry key="M5" value="11.887135892612717" />
-      <entry key="M10" value="24.319395620721235" />
-      <entry key="M15" value="32.829559790278196" />
-      <entry key="M30" value="47.93576644998216" />
-      <entry key="H1" value="70.98347548371605" />
-      <entry key="H2" value="117.31234678760894" />
-      <entry key="H4" value="190.9272615747042" />
-      <entry key="D1" value="524.3556567851119" />
-      <entry key="W1" value="1700.039949393854" />
+      <entry key="MS100" value="1.3559283531136521E-10" />
+      <entry key="MS500" value="0.010627897284421522" />
+      <entry key="S2" value="0.3210789522473565" />
+      <entry key="S5" value="0.6348117511761667" />
+      <entry key="S10" value="0.7973213552459717" />
+      <entry key="S30" value="1.0168313056194314" />
+      <entry key="S60" value="1.333514669499478" />
+      <entry key="M2" value="1.8106910919807304" />
+      <entry key="M5" value="2.9331358848701816" />
+      <entry key="M10" value="7.6440994838700576" />
+      <entry key="M15" value="14.16262343594875" />
+      <entry key="M30" value="31.351886807273658" />
+      <entry key="H1" value="57.99388844126637" />
+      <entry key="H2" value="106.556124875965" />
+      <entry key="H4" value="182.7287726725799" />
+      <entry key="D1" value="523.1707371987223" />
+      <entry key="W1" value="1702.167395399283" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="5.546465107962223E-6" />
-      <entry key="MS500" value="0.09149366258730839" />
-      <entry key="S2" value="0.8112486766323824" />
-      <entry key="S5" value="1.73980940876391" />
-      <entry key="S10" value="2.522196596721216" />
-      <entry key="S30" value="3.393303621232605" />
-      <entry key="S60" value="3.7132308485450136" />
-      <entry key="M2" value="5.282231809194546" />
-      <entry key="M5" value="25.130314775494977" />
-      <entry key="M10" value="67.30835848670358" />
-      <entry key="M15" value="99.81433145983186" />
-      <entry key="M30" value="160.16820700207356" />
-      <entry key="H1" value="246.6639717468109" />
-      <entry key="H2" value="405.6994236245459" />
-      <entry key="H4" value="651.1063042092692" />
-      <entry key="D1" value="1837.529628245092" />
-      <entry key="W1" value="6243.302630221797" />
+      <entry key="MS100" value="1.058051937145158E-5" />
+      <entry key="MS500" value="0.1311110452529031" />
+      <entry key="S2" value="1.2111398712846508" />
+      <entry key="S5" value="2.059374447109393" />
+      <entry key="S10" value="2.484055371204448" />
+      <entry key="S30" value="3.3188713615876964" />
+      <entry key="S60" value="4.9145990853634425" />
+      <entry key="M2" value="7.668202988263249" />
+      <entry key="M5" value="14.35867098655044" />
+      <entry key="M10" value="33.3880601279023" />
+      <entry key="M15" value="58.40159666537875" />
+      <entry key="M30" value="125.13399613790953" />
+      <entry key="H1" value="225.64734819531097" />
+      <entry key="H2" value="395.28345138846527" />
+      <entry key="H4" value="651.5817455656602" />
+      <entry key="D1" value="1862.5983378840447" />
+      <entry key="W1" value="6279.716933548565" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -462,7 +465,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="phase 5- code quality 1" />
     <MESSAGE value="phase 5- code quality 2" />
     <MESSAGE value="phase 5- code quality 3" />
     <MESSAGE value="phase 5- code quality 4" />
@@ -487,7 +489,8 @@
     <MESSAGE value="phase 6 - join after leave game" />
     <MESSAGE value="phase 6 - working on draw board" />
     <MESSAGE value="phase 6 - draw board, resign and leave from client" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - draw board, resign and leave from client" />
+    <MESSAGE value="phase 6 - adding catching the connecting player's color to print board correctly" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - adding catching the connecting player's color to print board correctly" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -533,6 +536,11 @@
           <url>file://$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java</url>
           <line>210</line>
           <option name="timeStamp" value="183" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java</url>
+          <line>35</line>
+          <option name="timeStamp" value="192" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/server/src/main/java/dataaccess/MemoryAuthDAO.java</url>
