@@ -1,17 +1,15 @@
 package client;
 
 
-import chess.ChessMove;
-import chess.ChessPosition;
+import chess.*;
 import gamerecord.CreateGameRequest;
 import gamerecord.CreateGameResult;
 import gamerecord.JoinGameResult;
 import gamerecord.ListGameResult;
 import userrecords.*;
-import chess.ChessBoard;
-import chess.ChessGame;
 import exception.DataAccessException;
 import model.ModifiedGameData;
+import websocket.commands.MakeMoveCommand;
 import websocket.commands.UserGameCommand;
 import websocket.messages.ErrorMessage;
 import websocket.messages.LoadGame;
@@ -138,21 +136,57 @@ public class ChessClient  {
             case "f" -> 6;
             case "g" -> 7;
             case "h" -> 8;
-            default -> 0;
+            default -> -1;
         };
     }
 
-    public String makeMove(String[] params) { //format - row col row col promption piece a 2 a 4 Q
+    public ChessPiece.PieceType toChessPiece(String feed) {
+        String input = feed.toLowerCase();
+        return switch (input) {
+            case "q" -> ChessPiece.PieceType.QUEEN;
+            case "queen" -> ChessPiece.PieceType.QUEEN;
+            case "r" -> ChessPiece.PieceType.ROOK;
+            case "rook" -> ChessPiece.PieceType.ROOK;
+            case "b" -> ChessPiece.PieceType.BISHOP;
+            case "bishop" -> ChessPiece.PieceType.BISHOP;
+            case "k" -> ChessPiece.PieceType.KNIGHT;
+            case "knight" -> ChessPiece.PieceType.KNIGHT;
+            default -> ChessPiece.PieceType.QUEEN;
+        };
+    }
+
+    public String makeMove(String[] params) throws Exception{ //format - row col row col promption piece a 2 a 4 Q
         if (isInGameplay()) {
             if (params.length < 5) {
                 return "error with parameters, please enter row col row col promption piece. " +
                         "example a 7 a 8 Queen";
             }
             // 0 is move - command is make move
-            String startRow = params[1];
+            int startRow = letterToNumber(params[1]);
             int startCol = Integer.parseInt(params[2]);
-            String endRow = params[3];
+            int endRow = letterToNumber(params[3]);
             int endCol = Integer.parseInt(params[4]);
+
+            if (startRow == -1 || endRow ==-1 ) {
+                return "could not find letter in row, must be letter a-h";
+            }
+
+            ChessPosition start = new ChessPosition(startRow, startCol);
+            ChessPosition end = new ChessPosition(endRow, endCol);
+
+            ChessMove move;
+            if (params.length == 6) {
+                ChessPiece.PieceType pieceType = toChessPiece(params[5]);
+                move = new ChessMove(start, end, pieceType);
+            }
+
+            else {
+                move = new ChessMove(start, end , null);
+            }
+            MakeMoveCommand command = new MakeMoveCommand(UserGameCommand.CommandType.MAKE_MOVE, sessionAuthToken, connectionGameID, move);
+            ws.sendGameCommand(command);
+            return "";
+
         }
         return "not in game play";
     }
@@ -322,9 +356,11 @@ public class ChessClient  {
                 board.resetBoard();
                 if (params[1].toLowerCase(Locale.ROOT).equals("white")) {
                     output += drawBoard.toString(board, ChessGame.TeamColor.WHITE);
+                    userPlayerColor = ChessGame.TeamColor.WHITE;
                 }
                 else {
                     output += drawBoard.toString(board, ChessGame.TeamColor.BLACK);
+                    userPlayerColor = ChessGame.TeamColor.BLACK;
                 }
                 return output;
             } catch (NumberFormatException exception) {
