@@ -41,12 +41,12 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         UserGameCommand command = new Gson().fromJson(context.message(), UserGameCommand.class);
         if (command.getCommandType() == UserGameCommand.CommandType.CONNECT) {
             System.out.print("found user game command");
-            LoadGame message = connect(command, context.session);
+            connect(command, context.session);
         }
     }
 
 //for later connections.broadcast
-    public LoadGame connect(UserGameCommand command, Session session) throws Exception {
+    public void connect(UserGameCommand command, Session session) throws Exception {
         try {
 //            System.out.println("in connecct");
             GameData data = gameData.getGame(command.getGameID());
@@ -55,19 +55,19 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             AuthData userAuth = authData.getAuth(command.getAuthToken());
             String message = connectMessageHelper(command.getGameID(), userAuth.username());
 //            System.out.println("checking the following message: "+ message);
-            if (message != null && !message.isEmpty()) {
+            if (message != null && !message.isEmpty()) { //send message to other sessions
 //                System.out.print("broadcasting");
                 NotificationMessage nMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION,
                         message);
                 connections.broadcastToGame(data.gameID(), nMessage, session);
-                return loadGame;
             }
-//            System.out.println("NOT broadcasting");
-            return loadGame;
+            String output = new Gson().toJson(loadGame);
+            session.getRemote().sendString(output);
+            return;
         }
         catch (Exception e) {
             System.out.println("error in connect in WebSocketHandler: "+ e);
-            return null;
+            return;
         }
     }
 
