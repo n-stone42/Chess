@@ -32,7 +32,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
     @Override
     public void handleConnect(WsConnectContext context) {
         System.out.println("Connecting to webSocket");
-        System.out.println(context);
+//        System.out.println(context);
         context.enableAutomaticPings();
     }
 

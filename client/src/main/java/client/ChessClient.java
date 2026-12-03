@@ -13,6 +13,10 @@ import chess.ChessGame;
 import exception.DataAccessException;
 import model.ModifiedGameData;
 import websocket.commands.UserGameCommand;
+import websocket.messages.ErrorMessage;
+import websocket.messages.LoadGame;
+import websocket.messages.NotificationMessage;
+import websocket.messages.ServerMessage;
 
 import javax.management.Notification;
 import java.util.ArrayList;
@@ -26,11 +30,28 @@ public class ChessClient  {
     private Integer connectionGameID;
     private ServerFacade serverFacade;
     private DrawBoard drawBoard = new DrawBoard();
+    private ChessBoard currentBoard;
+    private ChessGame.TeamColor userPlayerColor;
     private final WebSocketConnector ws;
+
 
     public ChessClient(String url) throws DataAccessException {
         serverFacade = new ServerFacade(url);
-        ws = new WebSocketConnector(url);
+        ws = new WebSocketConnector(url, this);
+    }
+
+    public void displayMessage(NotificationMessage nm) {
+        System.out.print(nm.getMessage());
+    }
+
+    public void displayMessage(LoadGame lg) {
+        ChessBoard newBoard = lg.getGame().getBoard();
+        currentBoard = newBoard;
+        System.out.print(showBoard());
+    }
+
+    public void displayMessage(ErrorMessage em) {
+        System.out.print(em.toString());
     }
 
     public void notify(Notification message) {
@@ -94,12 +115,17 @@ public class ChessClient  {
                 case "join" -> joinGame(params);
                 case "observe" -> viewGame(params);
                 case "connect" -> connect(params);
-                    //connect, make move, leave, resign
+                case "redraw" -> showBoard();
+                    //connect, redraw chessboard, leave, make move, resign, highlight legal moves
             };
         } catch (Exception exception) {
             return exception.getMessage();
         }
     }
+
+//    public String makeMove(String[] params)  throws Exception {
+//
+//    }
 
     public String connect(String[] params) throws Exception{
         if (isSignedIn()) {
@@ -115,8 +141,9 @@ public class ChessClient  {
         }
         return "error, failed to connect, try to signin in first";
     }
-
-
+    public String showBoard() {
+        return drawBoard.toString(currentBoard, userPlayerColor);
+    }
     public String help() {
         if (!isSignedIn()) {
             return """
@@ -145,14 +172,6 @@ public class ChessClient  {
                 observe <GameID> - to watch a Chess game
                 logout  - logs out current user
                 quit - quits program
-                
-                gameplay
-                redraw chess board - given new chess board
-                leave - leave game
-                make move - input chess move
-                reign - resign chess game
-                highlight legal moves - select piece to highlight legal moves
-                help - list possible commands
                 """;
     }
 
@@ -284,9 +303,8 @@ public class ChessClient  {
             ArrayList<ModifiedGameData> gameList = result.games();
             for (ModifiedGameData gameData: gameList) {
                 if (gameData.gameID() == gameID) {
-                    ChessBoard board = new ChessBoard();
-                    board.resetBoard();
-                    return drawBoard.toString(board, ChessGame.TeamColor.WHITE);
+
+                    return drawBoard.toString(currentBoard, ChessGame.TeamColor.WHITE);
                 }
             }
             throw new DataAccessException("game not found", DataAccessException.Code.BadRequest);

@@ -15,9 +15,10 @@ import com.google.gson.Gson;
 public class WebSocketConnector extends Endpoint {
     Session session;
 
+    private final ChessClient cc;
 
-    public WebSocketConnector(String url) throws DataAccessException {
-
+    public WebSocketConnector(String url, ChessClient cc) throws DataAccessException {
+        this.cc = cc;
         try {
             url = url.replace("http", "ws");
             URI socketURI = new URI(url + "/ws");
@@ -27,19 +28,21 @@ public class WebSocketConnector extends Endpoint {
 
             this.session.addMessageHandler(new MessageHandler.Whole<String>() {
                 public void onMessage(String message) {
-////                    System.out.println("in onMessage recived: "+ message);
-//                    ServerMessage base = new Gson().fromJson(message, ServerMessage.class);
-//                    if (base.getServerMessageType() == ServerMessage.ServerMessageType.NOTIFICATION) {
-//                        NotificationMessage nm = new Gson().fromJson(message, NotificationMessage.class);
-////                        System.out.print("Notification message found: " + nm.getMessage());
-//                    }
-//                    if (base.getServerMessageType() == ServerMessage.ServerMessageType.LOAD_GAME) {
-//                        LoadGame lg = new Gson().fromJson(message, LoadGame.class);
-//                    }
-//
-//                    if (base.getServerMessageType() == ServerMessage.ServerMessageType.ERROR) {
-//                        ErrorMessage em = new Gson().fromJson(message, ErrorMessage.class);
-//                    }
+//                    System.out.println("in onMessage recived: "+ message);
+                    ServerMessage base = new Gson().fromJson(message, ServerMessage.class);
+                    if (base.getServerMessageType() == ServerMessage.ServerMessageType.NOTIFICATION) {
+                        NotificationMessage nm = new Gson().fromJson(message, NotificationMessage.class);
+                        cc.displayMessage(nm);
+                    }
+                    if (base.getServerMessageType() == ServerMessage.ServerMessageType.LOAD_GAME) {
+                        LoadGame lg = new Gson().fromJson(message, LoadGame.class);
+                        cc.displayMessage(lg);
+                    }
+
+                    if (base.getServerMessageType() == ServerMessage.ServerMessageType.ERROR) {
+                        ErrorMessage em = new Gson().fromJson(message, ErrorMessage.class);
+                        cc.displayMessage(em);
+                    }
                 }
             });
         }
