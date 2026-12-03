@@ -37,7 +37,6 @@ public class Server {
 
 
     public Server() {
-
         javalin = Javalin.create(config -> config.staticFiles.add("web"));
         javalin.post("/user", this::registerUser);
         javalin.post("/session", this::login);

@@ -9,8 +9,8 @@ import static ui.EscapeSequences.*;
 
 public class DrawBoard {
     public String toString(ChessBoard board, ChessGame.TeamColor playerColor) {
-        if (playerColor == ChessGame.TeamColor.WHITE) {
-            String returnString = "";
+        if (playerColor == ChessGame.TeamColor.WHITE || playerColor ==null) {
+            String returnString = "\n";
             String rowOfLettersForward = RESET_TEXT_COLOR + "   a   b   c  d   e   f  g   h" + "\n";
             returnString += rowOfLettersForward;
             for (int i = 8; i > 0; i--) {

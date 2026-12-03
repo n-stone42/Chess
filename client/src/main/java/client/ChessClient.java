@@ -41,17 +41,18 @@ public class ChessClient  {
     }
 
     public void displayMessage(NotificationMessage nm) {
-        System.out.print(nm.getMessage());
+        System.out.println(nm.getMessage() + " ");
     }
 
     public void displayMessage(LoadGame lg) {
         ChessBoard newBoard = lg.getGame().getBoard();
         currentBoard = newBoard;
-        System.out.print(showBoard());
+        System.out.println(showBoard() + " ");
     }
 
     public void displayMessage(ErrorMessage em) {
-        System.out.print(em.toString());
+        System.out.print(em.getMessage() + " ");
+//        System.out.println(em.toString() + " ");
     }
 
     public void notify(Notification message) {
@@ -116,11 +117,56 @@ public class ChessClient  {
                 case "observe" -> viewGame(params);
                 case "connect" -> connect(params);
                 case "redraw" -> showBoard();
+                case "leave" -> leave();
+                case "resign" -> resign();
+                case "make" -> makeMove(params);
                     //connect, redraw chessboard, leave, make move, resign, highlight legal moves
             };
         } catch (Exception exception) {
             return exception.getMessage();
         }
+    }
+
+    public Integer letterToNumber(String letter) {
+        letter = letter.toLowerCase();
+        return switch (letter) {
+            case "a" ->  1;
+            case "b" -> 2;
+            case "c" -> 3;
+            case "d" -> 4;
+            case "e" -> 5;
+            case "f" -> 6;
+            case "g" -> 7;
+            case "h" -> 8;
+            default -> 0;
+        };
+    }
+
+    public String makeMove(String[] params) { //format - row col row col promption piece a 2 a 4 Q
+        if (isInGameplay()) {
+            if (params.length < 5) {
+                return "error with parameters, please enter row col row col promption piece. " +
+                        "example a 7 a 8 Queen";
+            }
+            // 0 is move - command is make move
+            String startRow = params[1];
+            int startCol = Integer.parseInt(params[2]);
+            String endRow = params[3];
+            int endCol = Integer.parseInt(params[4]);
+        }
+        return "not in game play";
+    }
+    public String leave() throws Exception{
+        UserGameCommand leaveCommand = new UserGameCommand(UserGameCommand.CommandType.LEAVE, sessionAuthToken, connectionGameID);
+        ws.sendGameCommand(leaveCommand);
+        connectionGameID = null;
+        return "";
+    }
+
+    public String resign() throws Exception{
+        UserGameCommand resignCommand = new UserGameCommand(UserGameCommand.CommandType.RESIGN, sessionAuthToken, connectionGameID);
+        ws.sendGameCommand(resignCommand);
+        return "";
     }
 
 //    public String makeMove(String[] params)  throws Exception {
@@ -159,7 +205,7 @@ public class ChessClient  {
             redraw chess board - given new chess board
             leave - leave game
             make move - input chess move
-            reign - resign chess game
+            resign - resign chess game
             highlight legal moves - select piece to highlight legal moves
             help - list possible commands
             """;
