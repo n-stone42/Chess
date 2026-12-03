@@ -1,6 +1,8 @@
 package dataaccess;
 
 import chess.ChessGame;
+import chess.ChessMove;
+import chess.InvalidMoveException;
 import com.google.gson.Gson;
 import exception.DataAccessException;
 import model.GameData;
@@ -159,5 +161,26 @@ public class DatabaseGameData implements GameDataAccess {
             }
             throw new DataAccessException("Error player color already taken", DataAccessException.Code.AlreadyTaken);
         } throw new DataAccessException("Error could not match color on pending join game request", DataAccessException.Code.OtherError);
+    }
+
+    public void makeMove(int gameID, ChessMove move) throws DataAccessException  {
+        try (Connection connection = DatabaseManager.getConnection()) {
+            GameData oldGameData = getGame(gameID);
+            ChessGame oldGame = oldGameData.game();
+
+            try {
+                oldGame.makeMove(move);
+            } catch (InvalidMoveException e) {
+                throw new DataAccessException("invalid move" + e, DataAccessException.Code.BadRequest);
+            }
+            try (var preparedStatement = connection.prepareStatement("UPDATE GameData SET chessGame=(?) WHERE gameID = (?)")) {
+                preparedStatement.setString(1, chessGameToString(oldGame));
+                preparedStatement.setInt(2, gameID);
+                preparedStatement.executeUpdate();
+                return;
+            }
+        }
+        catch (SQLException ex) { throw new DataAccessException("Error in updating chess game" + ex, DataAccessException.Code.OtherError);
+        }
     }
 }

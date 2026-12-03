@@ -1,6 +1,7 @@
 package dataaccess;
 
 import chess.ChessGame;
+import chess.ChessMove;
 import exception.DataAccessException;
 import model.GameData;
 import model.ModifiedGameData;
@@ -17,4 +18,5 @@ public interface GameDataAccess {
     GameData getGame(int gameID) throws DataAccessException;
 
     void joinGame(int gameID, ChessGame.TeamColor playerColor, String newUsername) throws DataAccessException;
+    void makeMove(int gameID, ChessMove move) throws DataAccessException;
 }

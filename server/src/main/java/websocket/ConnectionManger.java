@@ -49,17 +49,14 @@ public class ConnectionManger {
         connections.put(gameID, newList);
     }
 
-    public void broadcastToGame(int gameID, NotificationMessage notification, Session currentSession) throws Exception {
-        // put in current session to not brodcast to it
-        // put in null to brodcast to all
+    public void broadcastToGame(int gameID, String notification, Session currentSession) throws Exception {
         try {
             for (Session session : getSessions(gameID)) {
                 if (session.isOpen()) {
                     if (session != currentSession) {
 //                    System.out.println("broadcasting to game ID:" + gameID);
-                        String message = new Gson().toJson(notification);
-                        System.out.print("json beign send from server:" + message);
-                        session.getRemote().sendString(message);
+//                        System.out.print("json beign send from server:" + message);
+                        session.getRemote().sendString(notification);
                     }
                 }
             }

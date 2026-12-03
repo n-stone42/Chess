@@ -1,5 +1,7 @@
 package websocket;
 
+import chess.ChessGame;
+import chess.InvalidMoveException;
 import com.google.gson.Gson;
 import dataaccess.AuthDataAccess;
 import dataaccess.GameDataAccess;
@@ -7,6 +9,8 @@ import exception.DataAccessException;
 import io.javalin.websocket.*;
 import model.AuthData;
 import model.GameData;
+import server.Server;
+import websocket.commands.MakeMoveCommand;
 import websocket.commands.UserGameCommand;
 import websocket.messages.ErrorMessage;
 import websocket.messages.LoadGame;
@@ -40,14 +44,29 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
     @Override
     public void handleMessage(WsMessageContext context) throws Exception{
         UserGameCommand command = new Gson().fromJson(context.message(), UserGameCommand.class);
-        if (!(verifyGameID(command.getGameID(), context.session))) {return;}
-        System.out.println("here is the command  " + command.toString());
+        if (!basicTests(command, context.session)) {return;}
+
+//        System.out.println("here is the command  " + command.toString());
         if (command.getCommandType() == UserGameCommand.CommandType.CONNECT) {
             connect(command, context.session);
+        }
+        if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
+//            System.out.println("testing" + context.message());
+            MakeMoveCommand moveCommand = new Gson().fromJson(context.message(), MakeMoveCommand.class);
+//            System.out.println(moveCommand.getClass());
+//            System.out.println(new Gson().toJson(moveCommand));
+//            System.out.println("testing2:" + moveCommand.getMove().toString());
+            makeMove(moveCommand, context.session);
+            return;
         }
     }
 
 //for later connections.broadcast
+    public boolean basicTests(UserGameCommand command, Session session) throws Exception{
+        if (!(verifyGameID(command.getGameID(), session))) {return false;}
+        if (!verifyAuthToken(command.getAuthToken(), session)) {return false;}
+        return true;
+    }
     public void connect(UserGameCommand command, Session session) throws Exception {
         try {
             GameData data = gameData.getGame(command.getGameID());
@@ -58,7 +77,8 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             if (message != null && !message.isEmpty()) { //send message to other sessions
                 NotificationMessage nMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION,
                         message);
-                connections.broadcastToGame(data.gameID(), nMessage, session);
+                String output = new Gson().toJson(nMessage);
+                connections.broadcastToGame(data.gameID(), output, session);
             }
             String output = new Gson().toJson(loadGame);
             session.getRemote().sendString(output);
@@ -68,6 +88,35 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             System.out.println("error in connect in WebSocketHandler: "+ e);
             return;
         }
+    }
+
+    public void makeMove(MakeMoveCommand command, Session session) throws  Exception {
+        GameData oldGameData = gameData.getGame(command.getGameID());
+        ChessGame oldGame = oldGameData.game();
+        try {
+            // make the move
+            oldGame.makeMove(command.getMove());
+            gameData.makeMove(oldGameData.gameID(), command.getMove());
+
+            // send the load game
+            LoadGame loadGame = new LoadGame(ServerMessage.ServerMessageType.LOAD_GAME, oldGame);
+            String output = new Gson().toJson(loadGame);
+            connections.broadcastToGame(command.getGameID(), output, session);
+            session.getRemote().sendString(output);
+
+            // send the notification to all but the current session
+            String moveAsString = command.getMove().toString();
+            NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "the following move was made" + moveAsString);
+            String nmAsJson = new Gson().toJson(nm);
+            connections.broadcastToGame(command.getGameID(), nmAsJson, session);
+        }
+        catch (Exception e) {
+            ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "Invalid move");
+            String output = new Gson().toJson(em);
+            session.getRemote().sendString(output);
+            System.out.println("Something in makeMove failed: "+ e);
+        }
+
     }
 
     public String connectMessageHelper(int gameID, String username) throws DataAccessException {
@@ -108,6 +157,16 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         }
     }
 
-    public boolean veriftAuthToken(String authToekn) {return;}
+    public boolean verifyAuthToken(String authToken, Session session) throws Exception{
+        try {
+            authData.getAuth(authToken);
+        } catch (Exception e) {
+            ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "authToken not found");
+            String output = new Gson().toJson(em);
+            session.getRemote().sendString(output);
+            return false;
+        }
+        return true;
+    }
 
 }

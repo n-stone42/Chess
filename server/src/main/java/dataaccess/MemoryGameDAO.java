@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import chess.ChessGame;
+import chess.ChessMove;
 import exception.DataAccessException;
 import model.*;
 
@@ -68,5 +69,9 @@ public class MemoryGameDAO implements GameDataAccess {
             }
             throw new DataAccessException("Error: Black UserName already taken", DataAccessException.Code.AlreadyTaken);
         }
+    }
+    public void makeMove(int gameID, ChessMove move) throws DataAccessException {
+        System.out.println("!!!!!!!!!!!! ---------- NOT MADE ---- UPDATE GAME IN MEMORYDAO");
+        return;
     }
 }

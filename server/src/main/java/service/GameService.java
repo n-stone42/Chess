@@ -1,5 +1,6 @@
 package service;
 
+import chess.ChessMove;
 import gamerecord.CreateGameRequest;
 import gamerecord.CreateGameResult;
 import gamerecord.JoinGameRequest;
@@ -76,5 +77,13 @@ public class GameService {
 
     public GameData getGameData(Integer gameID) throws DataAccessException {
         return gameData.getGame(gameID);
+    }
+
+    public void makeMove(Integer gameID, ChessMove move) throws Exception{
+        GameData oldGameData = getGameData(gameID);
+        ChessGame oldGame = oldGameData.game();
+        oldGame.makeMove(move);
+        GameData newGameData = new GameData(oldGameData.gameID(), oldGameData.whiteUsername(),
+                oldGameData.blackUsername(), oldGameData.gameName(), oldGame);
     }
 }

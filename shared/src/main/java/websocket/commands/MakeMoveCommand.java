@@ -3,12 +3,12 @@ package websocket.commands;
 import chess.ChessMove;
 
 public class MakeMoveCommand extends UserGameCommand {
-    private final ChessMove newMove;
-    public MakeMoveCommand(CommandType commandType, String authToken, Integer gameID, ChessMove newMove) {
+    private final ChessMove move;
+    public MakeMoveCommand(CommandType commandType, String authToken, Integer gameID, ChessMove move) {
         super(commandType, authToken, gameID);
-        this.newMove = newMove;
+        this.move = move;
     }
-    private ChessMove getMove() {
-        return newMove;
+    public ChessMove getMove() {
+        return move;
     }
 }
