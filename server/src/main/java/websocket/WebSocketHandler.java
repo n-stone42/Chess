@@ -60,7 +60,8 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             return;
         }
         else if (command.getCommandType() == UserGameCommand.CommandType.RESIGN) {
-
+            AuthData userAuth = authData.getAuth(command.getAuthToken());
+            resign(context.session, command.getGameID(), userAuth.username());
         }
     }
 
@@ -93,15 +94,25 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         }
     }
 
-    public void Resign(Session session, int gameID) throws Exception{
+    public void resign(Session session, int gameID, String username) throws Exception{
         GameData data = gameData.getGame(gameID);
         ChessGame game = data.game();
+
+        if (checkGameFinished(game, session)) {return;}
+
+        game.setGameAsfinished();
+        String message = username +" has resigned";
+        NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, message);
+        String json = new Gson().toJson(nm);
+        System.out.println("broadcasting resign message");
+        connections.broadcastToGame(gameID, json, session);
+        session.getRemote().sendString(json);
     }
 
     public boolean checkGameFinished(ChessGame game, Session session) throws Exception{
         if (game.finished) {
             ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR,
-                    "game is finished, can't make move");
+                    "game is finished");
             String emString = new Gson().toJson(em);
             session.getRemote().sendString(emString);
             return true;
@@ -113,12 +124,6 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         ChessGame oldGame = oldGameData.game();
         try {
             if (checkGameFinished(oldGame, session)) {return;}
-//            if (oldGame.finished) {
-//                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "game is finished, can't make move");
-//                String emString = new Gson().toJson(em);
-//                session.getRemote().sendString(emString);
-//                return;
-            // make the move
             oldGame.makeMove(command.getMove());
             gameData.makeMove(oldGameData.gameID(), command.getMove());
 
