@@ -7,15 +7,17 @@ import com.google.gson.Gson;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ConnectionManger {
-    public HashMap<Integer, ArrayList <Session> > connections = new HashMap<>();
+    public HashMap<Integer, Set<Session>> connections = new HashMap<>();
 
-    public ArrayList<Session> getSessions(int gameID) {
+    public Set<Session> getSessions(int gameID) {
         return connections.get(gameID);
     }
     public boolean confrimGameAndSession(int gameID, String session) {
-        ArrayList <Session> test = getSessions(gameID);
+        Set <Session> test = getSessions(gameID);
         if (test!= null) {
             if (test.contains(session)) {
                 return true;
@@ -26,23 +28,24 @@ public class ConnectionManger {
 
     public void add(int gameID, Session session) {
         if (connections.get(gameID) != null) {
-            ArrayList<Session> temp = connections.get(gameID);
+            Set<Session> temp = connections.get(gameID);
             temp.add(session);
             connections.remove(gameID);
             connections.put(gameID, temp);
             return;
         }
-        ArrayList<Session> temp = new ArrayList<>();
+        Set<Session> temp = new HashSet<>();
         temp.add(session);
         connections.put(gameID, temp);
     }
 
     public void remove(int gameID, Session session) {
-        ArrayList<Session> temp = connections.get(gameID);
-        ArrayList<Session> newList = new ArrayList<>();
+
+        Set<Session> temp = connections.get(gameID);
+        Set<Session> newList = new HashSet<>();
         for (Session sess : temp) {
-            if (sess != session) {
-                newList.add(session);
+            if (!sess.equals(session)) {
+                newList.add(sess);
             }
         }
         connections.remove(gameID);
@@ -50,6 +53,7 @@ public class ConnectionManger {
     }
 
     public void broadcastToGame(int gameID, String notification, Session currentSession) throws Exception {
+//        System.out.println("broadcasting");
         try {
             for (Session session : getSessions(gameID)) {
                 if (session.isOpen()) {

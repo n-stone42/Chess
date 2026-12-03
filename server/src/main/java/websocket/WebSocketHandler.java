@@ -65,6 +65,10 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             AuthData userAuth = authData.getAuth(command.getAuthToken());
             resign(context.session, command.getGameID(), userAuth.username());
         }
+
+        else if (command.getCommandType() == UserGameCommand.CommandType.LEAVE) {
+            leave(command, context.session);
+        }
     }
 
 //for later connections.broadcast
@@ -75,6 +79,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
     }
     public void connect(UserGameCommand command, Session session) throws Exception {
         try {
+//            System.out.println("adding "+ authData.getAuth(command.getAuthToken()).username() + " as session " + session.toString());
             GameData data = gameData.getGame(command.getGameID());
             connections.add(data.gameID(), session);
             LoadGame loadGame = new LoadGame(ServerMessage.ServerMessageType.LOAD_GAME, data.game());
@@ -265,6 +270,15 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             }
 
         return true;
+    }
+
+    public void leave(UserGameCommand command, Session session) throws Exception {
+        String username = authData.getAuth(command.getAuthToken()).username();
+        NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, username +" has left the game");
+        String json = new Gson().toJson(nm);
+        connections.broadcastToGame(command.getGameID(),json, session);
+        connections.remove(command.getGameID(),session);
+
     }
 
 }
