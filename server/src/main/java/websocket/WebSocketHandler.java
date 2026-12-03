@@ -8,6 +8,7 @@ import io.javalin.websocket.*;
 import model.AuthData;
 import model.GameData;
 import websocket.commands.UserGameCommand;
+import websocket.messages.ErrorMessage;
 import websocket.messages.LoadGame;
 import websocket.messages.NotificationMessage;
 import websocket.messages.ServerMessage;
@@ -39,8 +40,9 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
     @Override
     public void handleMessage(WsMessageContext context) throws Exception{
         UserGameCommand command = new Gson().fromJson(context.message(), UserGameCommand.class);
+        if (!(verifyGameID(command.getGameID(), context.session))) {return;}
+        System.out.println("here is the command  " + command.toString());
         if (command.getCommandType() == UserGameCommand.CommandType.CONNECT) {
-            System.out.print("found user game command");
             connect(command, context.session);
         }
     }
@@ -48,15 +50,12 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 //for later connections.broadcast
     public void connect(UserGameCommand command, Session session) throws Exception {
         try {
-//            System.out.println("in connecct");
             GameData data = gameData.getGame(command.getGameID());
             connections.add(data.gameID(), session);
             LoadGame loadGame = new LoadGame(ServerMessage.ServerMessageType.LOAD_GAME, data.game());
             AuthData userAuth = authData.getAuth(command.getAuthToken());
             String message = connectMessageHelper(command.getGameID(), userAuth.username());
-//            System.out.println("checking the following message: "+ message);
             if (message != null && !message.isEmpty()) { //send message to other sessions
-//                System.out.print("broadcasting");
                 NotificationMessage nMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION,
                         message);
                 connections.broadcastToGame(data.gameID(), nMessage, session);
@@ -91,6 +90,24 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         return null;
     }
 
+    public boolean verifyGameID(int gameID, Session session) throws Exception{
+        try {
+            if (gameData.getGame(gameID) == null) {
+                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "gameID not found");
+                String output = new Gson().toJson(em);
+                session.getRemote().sendString(output);
+                return false;
+            }
+            return true;
+        }
+        catch (Exception e) {
+            ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "gameID not found");
+            String output = new Gson().toJson(em);
+            session.getRemote().sendString(output);
+            return false;
+        }
+    }
 
+    public boolean veriftAuthToken(String authToekn) {return;}
 
 }
