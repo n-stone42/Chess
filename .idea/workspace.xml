@@ -4,12 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - changing to auto incement game ID in database to reslove list game and create game errors in the client">
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - handeling game numbers vs gameIDs">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/production/client/client/ChessClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ChessClient.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/client/client/DrawBoard.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/DrawBoard.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -69,61 +66,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000044859849" />
-      <entry key="MS500" value="1.0339134249297635" />
-      <entry key="S2" value="1.4382999151162246" />
-      <entry key="S5" value="1.866009418003487" />
-      <entry key="S10" value="2.2428209101801277" />
-      <entry key="S30" value="3.1931810026816274" />
-      <entry key="S60" value="4.603923202583843" />
-      <entry key="M2" value="6.573601269911584" />
-      <entry key="M5" value="12.077799481476045" />
-      <entry key="M10" value="23.165045385349995" />
-      <entry key="M15" value="33.32027221408558" />
-      <entry key="M30" value="58.87095073560883" />
-      <entry key="H1" value="100.40380995948647" />
-      <entry key="H2" value="172.6142946160797" />
-      <entry key="H4" value="327.34612873456047" />
-      <entry key="D1" value="1365.9391146769174" />
-      <entry key="W1" value="4761.581473629853" />
+      <entry key="MS100" value="1.2835419667147158E-26" />
+      <entry key="MS500" value="6.632572632522913E-6" />
+      <entry key="S2" value="0.0507822696166317" />
+      <entry key="S5" value="0.331126954242778" />
+      <entry key="S10" value="0.8522957847033321" />
+      <entry key="S30" value="3.3367195717415474" />
+      <entry key="S60" value="7.276123457175513" />
+      <entry key="M2" value="15.33427254368974" />
+      <entry key="M5" value="34.88053249434889" />
+      <entry key="M10" value="55.66595490776298" />
+      <entry key="M15" value="70.63622602406942" />
+      <entry key="M30" value="103.1131182965218" />
+      <entry key="H1" value="149.8908431228162" />
+      <entry key="H2" value="225.67602211310373" />
+      <entry key="H4" value="381.9159542280116" />
+      <entry key="D1" value="1424.7693993810965" />
+      <entry key="W1" value="4824.569896538574" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="6.594292687231605E-11" />
-      <entry key="MS500" value="0.010035922358058419" />
-      <entry key="S2" value="0.4796996076316486" />
-      <entry key="S5" value="1.1179532431026835" />
-      <entry key="S10" value="1.4929743493639531" />
-      <entry key="S30" value="1.9666048956272857" />
-      <entry key="S60" value="2.7692010071972155" />
-      <entry key="M2" value="4.376134736691668" />
-      <entry key="M5" value="8.175090083949211" />
-      <entry key="M10" value="13.750854288453532" />
-      <entry key="M15" value="18.205973976355516" />
-      <entry key="M30" value="27.49010275353788" />
-      <entry key="H1" value="40.502910024808706" />
-      <entry key="H2" value="64.37740667106345" />
-      <entry key="H4" value="120.85882486787872" />
-      <entry key="D1" value="518.546841173373" />
-      <entry key="W1" value="1759.6594605761395" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.000000191254894" />
+      <entry key="S2" value="1.0209123665387938" />
+      <entry key="S5" value="1.21349526902366" />
+      <entry key="S10" value="1.507028138473993" />
+      <entry key="S30" value="2.95166592404204" />
+      <entry key="S60" value="5.324484680313105" />
+      <entry key="M2" value="9.265185237242939" />
+      <entry key="M5" value="17.859909819373478" />
+      <entry key="M10" value="27.21451553657166" />
+      <entry key="M15" value="33.863824177170734" />
+      <entry key="M30" value="46.78534326811581" />
+      <entry key="H1" value="62.64950001798341" />
+      <entry key="H2" value="88.22116809191179" />
+      <entry key="H4" value="145.2870155035103" />
+      <entry key="D1" value="544.4503673950074" />
+      <entry key="W1" value="1787.1774086409375" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.043585743823230064" />
-      <entry key="MS500" value="0.5583478895195455" />
-      <entry key="S2" value="1.5923624788177002" />
-      <entry key="S5" value="2.737289751637623" />
-      <entry key="S10" value="3.5662498707394317" />
-      <entry key="S30" value="5.070967990493811" />
-      <entry key="S60" value="7.3037595736817975" />
-      <entry key="M2" value="10.895742853352344" />
-      <entry key="M5" value="20.20925944361267" />
-      <entry key="M10" value="36.87115525441131" />
-      <entry key="M15" value="51.48287534038362" />
-      <entry key="M30" value="86.32445213926435" />
-      <entry key="H1" value="140.87760744161926" />
-      <entry key="H2" value="236.96733180958628" />
-      <entry key="H4" value="448.1812148485464" />
-      <entry key="D1" value="1884.4681908726475" />
-      <entry key="W1" value="6521.2318347072" />
+      <entry key="MS100" value="1.0832939426007178E-8" />
+      <entry key="MS500" value="0.025524951643126046" />
+      <entry key="S2" value="0.4405367837198272" />
+      <entry key="S5" value="1.126170738479311" />
+      <entry key="S10" value="2.0595072142264046" />
+      <entry key="S30" value="6.069154925101872" />
+      <entry key="S60" value="12.394489967476565" />
+      <entry key="M2" value="24.41403776991299" />
+      <entry key="M5" value="52.59902487058082" />
+      <entry key="M10" value="82.77429216910991" />
+      <entry key="M15" value="104.4114507602947" />
+      <entry key="M30" value="149.83545628393261" />
+      <entry key="H1" value="212.49640199503614" />
+      <entry key="H2" value="313.86489780025977" />
+      <entry key="H4" value="527.1751970291158" />
+      <entry key="D1" value="1969.201287358902" />
+      <entry key="W1" value="6611.738096175784" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -459,7 +456,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="phase 5- better error messages" />
     <MESSAGE value="phase 5- commit after passoff changes" />
     <MESSAGE value="phase 6 - basic webSocket pipeline working" />
     <MESSAGE value="phase 6 - pushing progress, nothing major working yet, restructure of the UserGameCommand and ServerMessage" />
@@ -484,7 +480,8 @@
     <MESSAGE value="phase 6 - highlighting legal moves works with checks, pins and it does not show king can move into check" />
     <MESSAGE value="phase 6 - better error handeling" />
     <MESSAGE value="phase 6 - changing to auto incement game ID in database to reslove list game and create game errors in the client" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - changing to auto incement game ID in database to reslove list game and create game errors in the client" />
+    <MESSAGE value="phase 6 - handeling game numbers vs gameIDs" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - handeling game numbers vs gameIDs" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -518,7 +515,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java</url>
-          <line>233</line>
+          <line>258</line>
           <option name="timeStamp" value="183" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">

@@ -1,6 +1,8 @@
 package websocket;
 
 import chess.ChessGame;
+import chess.ChessMove;
+import chess.ChessPosition;
 import chess.InvalidMoveException;
 import com.google.gson.Gson;
 import dataaccess.AuthDataAccess;
@@ -142,8 +144,10 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             session.getRemote().sendString(output);
 
             // send the notification to all but the current session
-            String moveAsString = command.getMove().toString();
-            NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "a move was made");
+            ChessMove move = command.getMove();
+            move.getStartPosition();
+            String moveMessage = helperGiveChessMove(move);
+            NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, moveMessage);
             String nmAsJson = new Gson().toJson(nm);
             connections.broadcastToGame(command.getGameID(), nmAsJson, session);
 
@@ -159,37 +163,58 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
             session.getRemote().sendString(output);
             System.out.println("Something in makeMove failed: "+ e);
         }
-
     }
+
+    public String helperGiveChessMove(ChessMove move) {
+        ChessPosition startPos = move.getStartPosition();
+        ChessPosition endPos = move.getEndPosition();
+
+        int startRow = startPos.getRow();
+        int startCol = startPos.getColumn();
+        int endRow = endPos.getRow();
+        int endCol = endPos.getColumn();
+
+        String startLetter = numberToLetter(startCol);
+        String endLetter = numberToLetter(endCol);
+
+        String output = "move was " + startLetter + startRow + " to " + endLetter + endRow;
+
+        if (move.getPromotionPiece() != null) {
+            output += " promoted to " + move.getPromotionPiece().toString();
+        }
+
+        return output;
+    }
+
+    public String numberToLetter(int number) {
+        return switch (number) {
+            case 1 ->  "a";
+            case 2 -> "b";
+            case 3 -> "c";
+            case 4 -> "d";
+            case 5 -> "e";
+            case 6 -> "f";
+            case 7 -> "g";
+            case 8 -> "h";
+            default -> "a";
+        };
+    }
+
     public void checkEndCondtion(ChessGame game, Session session, int gameID) throws Exception{
         //broadcast to ALL
         NotificationMessage endMessage;
         if (game.isInCheckmate(ChessGame.TeamColor.WHITE)) {
             String message = "White is in Checkmate, Black Wins";
             helperEndCondtion(game, session, gameID, message);
-//            game.setGameAsfinished();
-//            endMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "White is in Checkmate, Black Wins");
-//            String json = new Gson().toJson(endMessage);
-//            session.getRemote().sendString(json);
-//            connections.broadcastToGame(gameID, json, session);
+
         }
         else if (game.isInCheckmate(ChessGame.TeamColor.BLACK)) {
             String message = "Black is in Checkmate, White Wins";
             helperEndCondtion(game, session, gameID, message);
-//            game.setGameAsfinished();
-//            endMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "Black is in Checkmate, White Wins");
-//            String json = new Gson().toJson(endMessage);
-//            session.getRemote().sendString(json);
-//            connections.broadcastToGame(gameID, json, session);
         }
         else if (game.isInStalemate(ChessGame.TeamColor.WHITE) || game.isInStalemate(ChessGame.TeamColor.BLACK)) {
             String message = "StaleMate";
             helperEndCondtion(game, session, gameID, message);
-//            game.setGameAsfinished();
-//            endMessage = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "stalemate");
-//            String json = new Gson().toJson(endMessage);
-//            session.getRemote().sendString(json);
-//            connections.broadcastToGame(gameID, json, session);
         }
         else if (game.isInCheck(ChessGame.TeamColor.WHITE)) {
             String message = "White is in check";
