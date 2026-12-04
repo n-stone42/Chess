@@ -216,9 +216,23 @@ public class ChessClient  {
     }
 
     public String resign() throws Exception{
-        UserGameCommand resignCommand = new UserGameCommand(UserGameCommand.CommandType.RESIGN, sessionAuthToken, connectionGameID);
-        ws.sendGameCommand(resignCommand);
-        return "";
+        System.out.print("confirm resign <Y> or <N>");
+
+        Scanner scanner =  new Scanner(System.in);
+        String evaluation = "";
+
+        String nextLine = scanner.nextLine();
+
+
+       if (nextLine.equalsIgnoreCase("y")) {
+           UserGameCommand resignCommand = new UserGameCommand(UserGameCommand.CommandType.RESIGN, sessionAuthToken,
+                   connectionGameID);
+           ws.sendGameCommand(resignCommand);
+           return "";
+       }
+       else {
+           return "canceled resign";
+       }
     }
 
     public String connect(String[] params) throws Exception{
