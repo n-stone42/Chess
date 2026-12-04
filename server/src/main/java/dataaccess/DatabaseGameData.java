@@ -17,7 +17,7 @@ public class DatabaseGameData implements GameDataAccess {
     private final String[] createGameTableStatement = {
         """
         CREATE TABLE IF NOT EXISTS GameData (
-         `gameID` int NOT NULL,
+         `gameID` INT NOT NULL AUTO_INCREMENT,
          `whiteUser` VARCHAR(255),
          `blackUser` VARCHAR(255),
          `gameName` VARCHAR(255) NOT NULL,
@@ -64,22 +64,30 @@ public class DatabaseGameData implements GameDataAccess {
         }
     }
 
-    public void createGame(int gameID, String gameName) throws DataAccessException {
+    public int createGame(String gameName) throws DataAccessException {
         makeGameDataTables();
         try (Connection connection = DatabaseManager.getConnection()) {
             try (PreparedStatement preparedStatement = connection.prepareStatement(
-                "INSERT INTO GameData (gameID, whiteUser, blackUser, gameName, chessGame) VALUES(?,?,?,?,?)")) {
-                preparedStatement.setInt(1, gameID);
+                "INSERT INTO GameData (whiteUser, blackUser, gameName, chessGame) VALUES(?,?,?,?)",
+                    CallableStatement.RETURN_GENERATED_KEYS)) {
+                preparedStatement.setString(1, null);
                 preparedStatement.setString(2, null);
-                preparedStatement.setString(3, null);
-                preparedStatement.setString(4, gameName);
-                preparedStatement.setString(5, chessGameToString(new ChessGame()));
+                preparedStatement.setString(3, gameName);
+                preparedStatement.setString(4, chessGameToString(new ChessGame()));
                 preparedStatement.executeUpdate();
+                try (var keys = preparedStatement.getGeneratedKeys()) {
+                    if (keys.next()) {
+                        int gameID = keys.getInt(1);
+                        return gameID;
+                    }
+                }
+
                 }
 
         }
         catch (SQLException exception) {throw new DataAccessException(
                 "could not create game " + exception.getMessage(), DataAccessException.Code.OtherError); }
+        throw  new DataAccessException("other error in creating game", DataAccessException.Code.OtherError);
     }
 
     public ArrayList<ModifiedGameData> listGame() throws DataAccessException {

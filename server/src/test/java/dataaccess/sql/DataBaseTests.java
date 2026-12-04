@@ -39,9 +39,7 @@ public class DataBaseTests {
     }
 
     Integer addChessGame() throws DataAccessException {
-        int gameID = newGameID();
-        databaseGameData.createGame(gameID, "testGame");
-        return gameID;
+        return databaseGameData.createGame("testGame");
     }
 
     void insertPlayerToGame(Integer gameID, ChessGame.TeamColor color, UserData user) throws DataAccessException {

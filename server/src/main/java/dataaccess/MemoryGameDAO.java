@@ -15,13 +15,17 @@ public class MemoryGameDAO implements GameDataAccess {
         mapGameData.clear();
     }
 
+    private int gameID = 1;
 
-    public void createGame(int gameID, String gameName) throws DataAccessException {
+    public int createGame(String gameName) throws DataAccessException {
         // we are creating a new chess game so this parameter will just be a new chess game from the starting position
         if (mapGameData.get(gameID) != null) {
             throw new DataAccessException("Error: Game ID taken", DataAccessException.Code.AlreadyTaken);
         }
         mapGameData.put(gameID, new GameData(gameID, null, null, gameName, new ChessGame()));
+        int output = gameID;
+        gameID++;
+        return output;
     }
 
     public GameData getGame(int gameID) throws DataAccessException {

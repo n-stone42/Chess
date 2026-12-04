@@ -126,19 +126,17 @@ public class UserServiceTests {
         String testGameName = "What's A good game Name?";
         CreateGameResult createGameResult = gameService.
                 creatGame(bobRegisterResult.authToken(), new CreateGameRequest(testGameName));
-        int gamedID = createGameResult.gameID();
-        assertEquals(gameMemory.getGame(gamedID), new GameData(gamedID, null, null, testGameName, new ChessGame()));
+        System.out.print("create game result is : " + createGameResult);
+        int gameID = createGameResult.gameID();
+        System.out.println("this line");
+        try {
+            gameMemory.getGame(gameID);
+        } catch (DataAccessException e) {
+            System.out.println("exception "+ e);
+        }
+        assertEquals(gameMemory.getGame(gameID), new GameData(gameID, null, null, testGameName, new ChessGame()));
     }
 
-    @Test
-    public void testBadCreateGame() throws DataAccessException {
-        RegisterResult bobRegisterResult = registerBob();
-        String testGameName = "What's A good game Name?";
-        CreateGameResult createGameResult = gameService.
-                creatGame(bobRegisterResult.authToken(), new CreateGameRequest(testGameName));
-        int gamedID = createGameResult.gameID();
-        assertThrows(DataAccessException.class, () -> gameMemory.createGame(gamedID, "badstring"));
-    }
 
     @Test
     public void testBadPassword() throws DataAccessException {

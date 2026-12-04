@@ -15,7 +15,6 @@ public class GameService {
     private GameDataAccess gameData;
     private AuthDataAccess authData;
 
-    private int gameIDCounter = 1;
 
     public GameService(UserDataAccess userData, GameDataAccess gameData, AuthDataAccess authData) {
         this.userData = userData;
@@ -34,17 +33,12 @@ public class GameService {
         throw new DataAccessException("verifyAuthToken function failed", DataAccessException.Code.Unathurized);
     }
 
-    private int createGameID() {
-        int newID = gameIDCounter;
-        gameIDCounter++;
-        return newID;
-    }
 
     public CreateGameResult creatGame(String authToken,
                                       CreateGameRequest request) throws DataAccessException {// returns the game ID
         if (verifyAuthToken(authToken)) {
-            int newGameID = createGameID();
-            gameData.createGame(newGameID, request.gameName());
+            int newGameID = gameData.createGame(request.gameName());
+            System.out.print("game ID is: " + newGameID);
             return new CreateGameResult(newGameID);
         }
         throw new DataAccessException("Error: authToken not verfied", DataAccessException.Code.Unathurized);

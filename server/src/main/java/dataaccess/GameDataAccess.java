@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public interface GameDataAccess {
     void clear() throws DataAccessException;
 
-    void createGame(int gameID, String gameName) throws DataAccessException;
+    int createGame(String gameName) throws DataAccessException;
 
     ArrayList<ModifiedGameData> listGame() throws DataAccessException;
 
