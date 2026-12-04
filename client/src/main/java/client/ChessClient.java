@@ -50,10 +50,6 @@ public class ChessClient  {
         System.out.print(em.getMessage() + " ");
     }
 
-    public void notify(Notification message) {
-        System.out.print(message.getMessage());
-    }
-
     public boolean isSignedIn() {
         return (sessionAuthToken != null);
     }

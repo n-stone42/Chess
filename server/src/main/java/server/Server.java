@@ -53,9 +53,7 @@ public class Server {
         });
     }
 
-    public void basicWS() {
-        System.out.print("in Server - basic WS test");
-    }
+
     public void clearDb(@NotNull Context context) throws DataAccessException {
         clearHandler.clear();
         context.status(200);

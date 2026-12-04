@@ -17,10 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 
 public class DataBaseTests {
-    public static int gameID = 1;
-    private int newGameID() {
-        return gameID++;
-    }
+
     public DatabaseUserData databaseUserData = new DatabaseUserData();
     public DatabaseAuthData databaseAuthData = new DatabaseAuthData();
     public DatabaseGameData databaseGameData = new DatabaseGameData();
