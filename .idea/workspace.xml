@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - handeling game numbers vs gameIDs">
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - what move was made notification">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/production/client/client/ChessClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ChessClient.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
     </list>
@@ -66,61 +67,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2835419667147158E-26" />
-      <entry key="MS500" value="6.632572632522913E-6" />
-      <entry key="S2" value="0.0507822696166317" />
-      <entry key="S5" value="0.331126954242778" />
-      <entry key="S10" value="0.8522957847033321" />
-      <entry key="S30" value="3.3367195717415474" />
-      <entry key="S60" value="7.276123457175513" />
-      <entry key="M2" value="15.33427254368974" />
-      <entry key="M5" value="34.88053249434889" />
-      <entry key="M10" value="55.66595490776298" />
-      <entry key="M15" value="70.63622602406942" />
-      <entry key="M30" value="103.1131182965218" />
-      <entry key="H1" value="149.8908431228162" />
-      <entry key="H2" value="225.67602211310373" />
-      <entry key="H4" value="381.9159542280116" />
-      <entry key="D1" value="1424.7693993810965" />
-      <entry key="W1" value="4824.569896538574" />
+      <entry key="MS100" value="1.0000000000007754" />
+      <entry key="MS500" value="1.0037838614334673" />
+      <entry key="S2" value="1.2690729447418594" />
+      <entry key="S5" value="1.7860048164832614" />
+      <entry key="S10" value="2.218696880599248" />
+      <entry key="S30" value="2.7230464702697947" />
+      <entry key="S60" value="3.271795130294076" />
+      <entry key="M2" value="4.405479471552094" />
+      <entry key="M5" value="7.053997087124556" />
+      <entry key="M10" value="14.71141137054457" />
+      <entry key="M15" value="25.86973760076795" />
+      <entry key="M30" value="61.351198266001596" />
+      <entry key="H1" value="118.58465609651495" />
+      <entry key="H2" value="205.20243993282455" />
+      <entry key="H4" value="367.3464577824706" />
+      <entry key="D1" value="1424.9752888853602" />
+      <entry key="W1" value="4838.067264462702" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000000191254894" />
-      <entry key="S2" value="1.0209123665387938" />
-      <entry key="S5" value="1.21349526902366" />
-      <entry key="S10" value="1.507028138473993" />
-      <entry key="S30" value="2.95166592404204" />
-      <entry key="S60" value="5.324484680313105" />
-      <entry key="M2" value="9.265185237242939" />
-      <entry key="M5" value="17.859909819373478" />
-      <entry key="M10" value="27.21451553657166" />
-      <entry key="M15" value="33.863824177170734" />
-      <entry key="M30" value="46.78534326811581" />
-      <entry key="H1" value="62.64950001798341" />
-      <entry key="H2" value="88.22116809191179" />
-      <entry key="H4" value="145.2870155035103" />
-      <entry key="D1" value="544.4503673950074" />
-      <entry key="W1" value="1787.1774086409375" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="6.397266601129504E-120" />
+      <entry key="S2" value="1.8998639245963225E-30" />
+      <entry key="S5" value="1.850984351170002E-12" />
+      <entry key="S10" value="2.0341920765158244E-6" />
+      <entry key="S30" value="0.024826781694705268" />
+      <entry key="S60" value="0.2702871825405256" />
+      <entry key="M2" value="0.9029205088652705" />
+      <entry key="M5" value="2.2483949136389096" />
+      <entry key="M10" value="5.579513120733016" />
+      <entry key="M15" value="10.4513703045495" />
+      <entry key="M30" value="25.49500333888415" />
+      <entry key="H1" value="47.38749364822257" />
+      <entry key="H2" value="78.36493865237856" />
+      <entry key="H4" value="138.0035995403754" />
+      <entry key="D1" value="542.6199307068026" />
+      <entry key="W1" value="1790.5494607426142" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0832939426007178E-8" />
-      <entry key="MS500" value="0.025524951643126046" />
-      <entry key="S2" value="0.4405367837198272" />
-      <entry key="S5" value="1.126170738479311" />
-      <entry key="S10" value="2.0595072142264046" />
-      <entry key="S30" value="6.069154925101872" />
-      <entry key="S60" value="12.394489967476565" />
-      <entry key="M2" value="24.41403776991299" />
-      <entry key="M5" value="52.59902487058082" />
-      <entry key="M10" value="82.77429216910991" />
-      <entry key="M15" value="104.4114507602947" />
-      <entry key="M30" value="149.83545628393261" />
-      <entry key="H1" value="212.49640199503614" />
-      <entry key="H2" value="313.86489780025977" />
-      <entry key="H4" value="527.1751970291158" />
-      <entry key="D1" value="1969.201287358902" />
-      <entry key="W1" value="6611.738096175784" />
+      <entry key="MS100" value="0.007340021478240399" />
+      <entry key="MS500" value="0.37565869403720903" />
+      <entry key="S2" value="0.9964283849824381" />
+      <entry key="S5" value="1.634459233971476" />
+      <entry key="S10" value="2.1295651772048347" />
+      <entry key="S30" value="2.712405812404161" />
+      <entry key="S60" value="3.5152592243821257" />
+      <entry key="M2" value="5.283612819265717" />
+      <entry key="M5" value="9.282580665463623" />
+      <entry key="M10" value="20.268032590141" />
+      <entry key="M15" value="36.292935700211494" />
+      <entry key="M30" value="86.81149001230433" />
+      <entry key="H1" value="165.93884252805637" />
+      <entry key="H2" value="283.53875390197004" />
+      <entry key="H4" value="505.3237661628746" />
+      <entry key="D1" value="1967.5768335457383" />
+      <entry key="W1" value="6628.6075057278385" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -456,7 +457,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="phase 5- commit after passoff changes" />
     <MESSAGE value="phase 6 - basic webSocket pipeline working" />
     <MESSAGE value="phase 6 - pushing progress, nothing major working yet, restructure of the UserGameCommand and ServerMessage" />
     <MESSAGE value="phase 6 - more progress, getting there is connect and geting a notification message back" />
@@ -481,7 +481,8 @@
     <MESSAGE value="phase 6 - better error handeling" />
     <MESSAGE value="phase 6 - changing to auto incement game ID in database to reslove list game and create game errors in the client" />
     <MESSAGE value="phase 6 - handeling game numbers vs gameIDs" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - handeling game numbers vs gameIDs" />
+    <MESSAGE value="phase 6 - what move was made notification" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - what move was made notification" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -514,18 +515,13 @@
           <option name="timeStamp" value="164" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java</url>
-          <line>258</line>
-          <option name="timeStamp" value="183" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/client/src/main/java/client/ChessClient.java</url>
-          <line>356</line>
+          <line>357</line>
           <option name="timeStamp" value="202" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/client/src/main/java/client/ChessClient.java</url>
-          <line>344</line>
+          <line>345</line>
           <option name="timeStamp" value="204" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">

@@ -114,6 +114,7 @@ public class ChessClient  {
                 case "resign" -> resign();
                 case "make" -> makeMove(params);
                 case "highlight" -> highlight(params);
+                case "observe" -> viewGame(params);
                     //connect, redraw chessboard, leave, make move, resign, highlight legal moves
             };
         } catch (Exception exception) {
@@ -413,7 +414,7 @@ public class ChessClient  {
                     }
                     int gameID = convertGameNumberToID(gameNumber);
                     JoinGameResult result = serverFacade.joinGame(sessionAuthToken, params[1], gameID);
-                    String output = "joined game:" + gameID + "\n";
+                    String output = "joined game" + "\n";
                     ChessBoard board = new ChessBoard();
                     board.resetBoard();
                     if (params[1].toLowerCase(Locale.ROOT).equals("white")) {

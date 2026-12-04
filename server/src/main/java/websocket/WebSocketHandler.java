@@ -120,9 +120,8 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 
     public boolean checkGameFinished(ChessGame game, Session session) throws Exception{
         if (game.finished) {
-            System.out.print("sending game is finished error message, can't request action");
             ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR,
-                    "game is finished, can't rejuest action");
+                    "game is finished, can't request action");
             String emString = new Gson().toJson(em);
             session.getRemote().sendString(emString);
             return true;
@@ -286,6 +285,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
     }
 
     public boolean authrizedForCommand(UserGameCommand command, Session session) throws Exception {
+
         String authToken = command.getAuthToken();
         int gameID = command.getGameID();
         GameData data = gameData.getGame(gameID);
@@ -293,13 +293,16 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         String blackPlayer = data.blackUsername();
         String reqesingUser = authData.getAuth(authToken).username();
 
+
+
         if (!(reqesingUser.equals(whitePlayer) || reqesingUser.equals(blackPlayer))) {
-            System.out.println("Observer trying to do something");
             ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "observer can't request action");
             String json = new Gson().toJson(em);
             session.getRemote().sendString(json);
             return false;
         }
+
+        if (checkGameFinished(data.game(), session)) {return false;}
 
         if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
                     ChessGame game = data.game();
