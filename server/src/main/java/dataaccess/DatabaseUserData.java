@@ -63,9 +63,11 @@ public class DatabaseUserData implements UserDataAccess {
                     } throw new DataAccessException("Error could not find user", DataAccessException.Code.Unathurized);
                 }
 
-            } catch (SQLException ex) {throw new DataAccessException("Error could find user" + ex.getMessage(), DataAccessException.Code.Unathurized);}
+            } catch (SQLException ex) {throw new DataAccessException("Error could find user"
+                    + ex.getMessage(), DataAccessException.Code.Unathurized);}
 
-        } catch (SQLException ex) { throw new DataAccessException("Error could not create database" + ex.getMessage(), DataAccessException.Code.OtherError);}
+        } catch (SQLException ex) { throw new DataAccessException("Error could not create database"
+                + ex.getMessage(), DataAccessException.Code.OtherError);}
     }
 
     public void createUser(String username, String password, String email) throws DataAccessException {

@@ -16,15 +16,6 @@ public class ConnectionManger {
     public Set<Session> getSessions(int gameID) {
         return connections.get(gameID);
     }
-    public boolean confrimGameAndSession(int gameID, String session) {
-        Set <Session> test = getSessions(gameID);
-        if (test!= null) {
-            if (test.contains(session)) {
-                return true;
-            }
-        }
-        return false;
-    }
 
     public void add(int gameID, Session session) {
         if (connections.get(gameID) != null) {
@@ -53,13 +44,10 @@ public class ConnectionManger {
     }
 
     public void broadcastToGame(int gameID, String notification, Session currentSession) throws Exception {
-//        System.out.println("broadcasting");
         try {
             for (Session session : getSessions(gameID)) {
                 if (session.isOpen()) {
                     if (session != currentSession) {
-//                    System.out.println("broadcasting to game ID:" + gameID);
-//                        System.out.print("json beign send from server:" + message);
                         session.getRemote().sendString(notification);
                     }
                 }

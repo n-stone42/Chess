@@ -8,9 +8,6 @@ import java.util.List;
 import static ui.EscapeSequences.*;
 
 public class DrawBoard {
-    private List<ChessMove> highlightHelper() {
-        return null;
-    }
 
     public String toString(ChessBoard board, ChessGame.TeamColor playerColor, Collection<ChessMove> highlightMoves) {
         if (playerColor == ChessGame.TeamColor.WHITE || playerColor ==null) {

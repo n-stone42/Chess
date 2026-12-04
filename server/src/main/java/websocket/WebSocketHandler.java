@@ -48,17 +48,14 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
         UserGameCommand command = new Gson().fromJson(context.message(), UserGameCommand.class);
         if (!basicTests(command, context.session)) {return;}
 
-//        System.out.println("here is the command  " + command.toString());
         if (command.getCommandType() == UserGameCommand.CommandType.CONNECT) {
             connect(command, context.session);
         }
         else if (command.getCommandType() == UserGameCommand.CommandType.MAKE_MOVE) {
             if (!authrizedForCommand(command, context.session)) {return;}
-//            System.out.println("testing" + context.message());
+
             MakeMoveCommand moveCommand = new Gson().fromJson(context.message(), MakeMoveCommand.class);
-//            System.out.println(moveCommand.getClass());
-//            System.out.println(new Gson().toJson(moveCommand));
-//            System.out.println("testing2:" + moveCommand.getMove().toString());
+
             makeMove(moveCommand, context.session);
             return;
         }
@@ -257,19 +254,21 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
     public boolean verifyGameID(int gameID, Session session) throws Exception{
         try {
             if (gameData.getGame(gameID) == null) {
-                ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "gameID not found");
-                String output = new Gson().toJson(em);
-                session.getRemote().sendString(output);
+                helperVerifyGameID(session);
                 return false;
             }
             return true;
         }
         catch (Exception e) {
-            ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "gameID not found");
-            String output = new Gson().toJson(em);
-            session.getRemote().sendString(output);
+            helperVerifyGameID(session);
             return false;
         }
+    }
+
+    private void helperVerifyGameID(Session session) throws Exception{
+        ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR, "gameID not found");
+        String output = new Gson().toJson(em);
+        session.getRemote().sendString(output);
     }
 
     public boolean verifyAuthToken(String authToken, Session session) throws Exception{

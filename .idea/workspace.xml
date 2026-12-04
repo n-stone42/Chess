@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - what move was made notification">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/client/client/ChessClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ChessClient.class" afterDir="false" />
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - errors - game finsihed triggers over make move for opponet">
+      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseUserData.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseUserData.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -67,61 +65,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000007754" />
-      <entry key="MS500" value="1.0037838614334673" />
-      <entry key="S2" value="1.2690729447418594" />
-      <entry key="S5" value="1.7860048164832614" />
-      <entry key="S10" value="2.218696880599248" />
-      <entry key="S30" value="2.7230464702697947" />
-      <entry key="S60" value="3.271795130294076" />
-      <entry key="M2" value="4.405479471552094" />
-      <entry key="M5" value="7.053997087124556" />
-      <entry key="M10" value="14.71141137054457" />
-      <entry key="M15" value="25.86973760076795" />
-      <entry key="M30" value="61.351198266001596" />
-      <entry key="H1" value="118.58465609651495" />
-      <entry key="H2" value="205.20243993282455" />
-      <entry key="H4" value="367.3464577824706" />
-      <entry key="D1" value="1424.9752888853602" />
-      <entry key="W1" value="4838.067264462702" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000000002" />
+      <entry key="S2" value="1.0002043298990793" />
+      <entry key="S5" value="1.0685899703523887" />
+      <entry key="S10" value="1.6004429684264203" />
+      <entry key="S30" value="4.353788187975574" />
+      <entry key="S60" value="6.899534090818712" />
+      <entry key="M2" value="10.483722353835574" />
+      <entry key="M5" value="16.416241410521472" />
+      <entry key="M10" value="23.052728733435405" />
+      <entry key="M15" value="31.25870855714722" />
+      <entry key="M30" value="61.7223493588559" />
+      <entry key="H1" value="118.25032599752126" />
+      <entry key="H2" value="207.26036632321222" />
+      <entry key="H4" value="371.2690967312412" />
+      <entry key="D1" value="1435.4654242341373" />
+      <entry key="W1" value="4854.988039013111" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="6.397266601129504E-120" />
-      <entry key="S2" value="1.8998639245963225E-30" />
-      <entry key="S5" value="1.850984351170002E-12" />
-      <entry key="S10" value="2.0341920765158244E-6" />
-      <entry key="S30" value="0.024826781694705268" />
-      <entry key="S60" value="0.2702871825405256" />
-      <entry key="M2" value="0.9029205088652705" />
-      <entry key="M5" value="2.2483949136389096" />
-      <entry key="M10" value="5.579513120733016" />
-      <entry key="M15" value="10.4513703045495" />
-      <entry key="M30" value="25.49500333888415" />
-      <entry key="H1" value="47.38749364822257" />
-      <entry key="H2" value="78.36493865237856" />
-      <entry key="H4" value="138.0035995403754" />
-      <entry key="D1" value="542.6199307068026" />
-      <entry key="W1" value="1790.5494607426142" />
+      <entry key="MS100" value="7.972682590807695E-13" />
+      <entry key="MS500" value="0.003804704173998784" />
+      <entry key="S2" value="0.24856369949007098" />
+      <entry key="S5" value="0.606280241218681" />
+      <entry key="S10" value="0.9397320827447321" />
+      <entry key="S30" value="1.4789302728045788" />
+      <entry key="S60" value="1.7080304924126646" />
+      <entry key="M2" value="1.8466432718654244" />
+      <entry key="M5" value="2.1142994588986097" />
+      <entry key="M10" value="3.539989690554523" />
+      <entry key="M15" value="6.4709392839866835" />
+      <entry key="M30" value="18.70472291139988" />
+      <entry key="H1" value="40.36506740280643" />
+      <entry key="H2" value="72.51346194493186" />
+      <entry key="H4" value="132.9089771758975" />
+      <entry key="D1" value="539.8685505591296" />
+      <entry key="W1" value="1790.3012695967846" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.007340021478240399" />
-      <entry key="MS500" value="0.37565869403720903" />
-      <entry key="S2" value="0.9964283849824381" />
-      <entry key="S5" value="1.634459233971476" />
-      <entry key="S10" value="2.1295651772048347" />
-      <entry key="S30" value="2.712405812404161" />
-      <entry key="S60" value="3.5152592243821257" />
-      <entry key="M2" value="5.283612819265717" />
-      <entry key="M5" value="9.282580665463623" />
-      <entry key="M10" value="20.268032590141" />
-      <entry key="M15" value="36.292935700211494" />
-      <entry key="M30" value="86.81149001230433" />
-      <entry key="H1" value="165.93884252805637" />
-      <entry key="H2" value="283.53875390197004" />
-      <entry key="H4" value="505.3237661628746" />
-      <entry key="D1" value="1967.5768335457383" />
-      <entry key="W1" value="6628.6075057278385" />
+      <entry key="MS100" value="8.098823689626398E-4" />
+      <entry key="MS500" value="0.24207928762074352" />
+      <entry key="S2" value="0.8893964040045746" />
+      <entry key="S5" value="1.4737971684170077" />
+      <entry key="S10" value="2.3970421257141767" />
+      <entry key="S30" value="5.73828266627304" />
+      <entry key="S60" value="8.544792682982527" />
+      <entry key="M2" value="12.293328065531105" />
+      <entry key="M5" value="18.51250047281318" />
+      <entry key="M10" value="26.577720469863742" />
+      <entry key="M15" value="37.71176764306482" />
+      <entry key="M30" value="80.40139188509333" />
+      <entry key="H1" value="158.58695355665773" />
+      <entry key="H2" value="279.74733297292926" />
+      <entry key="H4" value="504.1527647164668" />
+      <entry key="D1" value="1975.3156880894664" />
+      <entry key="W1" value="6645.280091899699" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -457,7 +455,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="phase 6 - basic webSocket pipeline working" />
     <MESSAGE value="phase 6 - pushing progress, nothing major working yet, restructure of the UserGameCommand and ServerMessage" />
     <MESSAGE value="phase 6 - more progress, getting there is connect and geting a notification message back" />
     <MESSAGE value="phase 6 - more progress, tests in the right spot now" />
@@ -482,7 +479,8 @@
     <MESSAGE value="phase 6 - changing to auto incement game ID in database to reslove list game and create game errors in the client" />
     <MESSAGE value="phase 6 - handeling game numbers vs gameIDs" />
     <MESSAGE value="phase 6 - what move was made notification" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - what move was made notification" />
+    <MESSAGE value="phase 6 - errors - game finsihed triggers over make move for opponet" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - errors - game finsihed triggers over make move for opponet" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
