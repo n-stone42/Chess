@@ -118,9 +118,9 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 
     public boolean checkGameFinished(ChessGame game, Session session) throws Exception{
         if (game.finished) {
-            System.out.print("sending game is finished error message");
+            System.out.print("sending game is finished error message, can't request action");
             ErrorMessage em = new ErrorMessage(ServerMessage.ServerMessageType.ERROR,
-                    "game is finished");
+                    "game is finished, can't rejuest action");
             String emString = new Gson().toJson(em);
             session.getRemote().sendString(emString);
             return true;
@@ -143,7 +143,7 @@ public class WebSocketHandler implements WsConnectHandler, WsMessageHandler, WsC
 
             // send the notification to all but the current session
             String moveAsString = command.getMove().toString();
-            NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "the following move was made" + moveAsString);
+            NotificationMessage nm = new NotificationMessage(ServerMessage.ServerMessageType.NOTIFICATION, "a move was made");
             String nmAsJson = new Gson().toJson(nm);
             connections.broadcastToGame(command.getGameID(), nmAsJson, session);
 

@@ -47,7 +47,6 @@ public class ChessClient  {
 
     public void displayMessage(ErrorMessage em) {
         System.out.print(em.getMessage() + " ");
-//        System.out.println(em.toString() + " ");
     }
 
     public void notify(Notification message) {
@@ -76,7 +75,6 @@ public class ChessClient  {
             }
         }
         System.out.println();
-        return;
     }
 
     private String basicPrint() {
@@ -109,7 +107,6 @@ public class ChessClient  {
                 case "list" -> list();
                 case "create" -> createGame(params);
                 case "join" -> joinGame(params);
-                case "observe" -> viewGame(params);
                 case "connect" -> connect(params);
                 case "redraw" -> showBoard();
                 case "leave" -> leave();
@@ -128,6 +125,9 @@ public class ChessClient  {
             if (params.length == 4) {
                 int col = letterToNumber(params[2]);
                 int row = Integer.parseInt(params[3]);
+                if (col == -1 || row <1 || row > 8) {
+                    return "square is not on  board";
+                }
                 ChessPosition testPosition = new ChessPosition(row, col);
                 ChessPiece piece = currentBoard.getPiece(testPosition);
                 if (piece == null) {
@@ -224,18 +224,25 @@ public class ChessClient  {
     }
 
     public String connect(String[] params) throws Exception{
-        if (isSignedIn()) {
-            if (params.length != 1) {
-                throw new DataAccessException("Error finding parameters expected gameID",
-                        DataAccessException.Code.BadRequest);
+        try {
+            if (isSignedIn()) {
+                if (params.length != 1) {
+                    throw new DataAccessException("Error finding parameters expected gameID",
+                            DataAccessException.Code.BadRequest);
+                }
+                int gameID = Integer.parseInt(params[0]);
+                UserGameCommand connectCommand = new UserGameCommand(UserGameCommand.CommandType.CONNECT,
+                        sessionAuthToken, gameID);
+                ws.sendGameCommand(connectCommand);
+                connectionGameID = gameID;
+                return "connected";
             }
-            int gameID = Integer.parseInt(params[0]);
-            UserGameCommand connectCommand = new UserGameCommand(UserGameCommand.CommandType.CONNECT, sessionAuthToken, gameID );
-            ws.sendGameCommand(connectCommand);
-            connectionGameID = gameID;
-            return "connected";
+            return "error, failed to connect, try to signin in first";
         }
-        return "error, failed to connect, try to signin in first";
+        catch (NumberFormatException exception) {
+            throw new DataAccessException("expected number got:  " + params[0],
+                    DataAccessException.Code.BadRequest);
+        }
     }
     public String showBoard() {
         return drawBoard.toString(currentBoard, userPlayerColor, null);
@@ -261,6 +268,8 @@ public class ChessClient  {
                 be sure to include spaces between each entry
             resign - resign chess game
             highlight legal moves - select piece to highlight legal moves
+                enter <column / letter> <row / number>
+                be sure to include a space between the column and number
             help - list possible commands
             """;
         }
@@ -297,7 +306,7 @@ public class ChessClient  {
 
     public String login(String[] params) throws DataAccessException {
         if (params.length != 2) {
-            throw new DataAccessException("error finding paramerts, expected <Username> <Password>",
+            throw new DataAccessException("error finding parameters, expected <Username> <Password>",
                     DataAccessException.Code.BadRequest);
         }
         String username = params[0];

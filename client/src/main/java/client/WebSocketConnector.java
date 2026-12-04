@@ -64,7 +64,6 @@ public class WebSocketConnector extends Endpoint {
     }
 
     public void sendGameCommand(UserGameCommand command) throws Exception{
-        System.out.print("in sendGameCommand");
         Gson gson = new Gson();
         String message = gson.toJson(command);
         send(message);

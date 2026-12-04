@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - highlighting legal moves">
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - highlighting legal moves works with checks, pins and it does not show king can move into check">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/shared/src/main/java/chess/ChessGame.java" beforeDir="false" afterPath="$PROJECT_DIR$/shared/src/main/java/chess/ChessGame.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/WebSocketConnector.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/production/client/client/ChessClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ChessClient.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseUserData.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseUserData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -65,61 +69,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.7782892326225104E-21" />
-      <entry key="MS500" value="7.079465664706195E-5" />
-      <entry key="S2" value="0.09178915630446574" />
-      <entry key="S5" value="0.4160951325992756" />
-      <entry key="S10" value="0.8933213557315941" />
-      <entry key="S30" value="2.636667875845847" />
-      <entry key="S60" value="4.546314033622026" />
-      <entry key="M2" value="6.772334123113706" />
-      <entry key="M5" value="9.819648276505253" />
-      <entry key="M10" value="13.344532139614728" />
-      <entry key="M15" value="17.766464121129466" />
-      <entry key="M30" value="31.792822578306307" />
-      <entry key="H1" value="55.915778324611935" />
-      <entry key="H2" value="122.95119954335273" />
-      <entry key="H4" value="289.7392164625026" />
-      <entry key="D1" value="1283.3378899113782" />
-      <entry key="W1" value="4616.4802623898595" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000012955534787" />
+      <entry key="S2" value="1.0337375729166056" />
+      <entry key="S5" value="1.2577778128146417" />
+      <entry key="S10" value="1.507718241562023" />
+      <entry key="S30" value="1.7978829559439766" />
+      <entry key="S60" value="1.9149347765748976" />
+      <entry key="M2" value="2.304812536189499" />
+      <entry key="M5" value="4.228010481513736" />
+      <entry key="M10" value="7.240302854433468" />
+      <entry key="M15" value="11.016946622430622" />
+      <entry key="M30" value="25.080460340895538" />
+      <entry key="H1" value="52.487194755049146" />
+      <entry key="H2" value="117.4693643362153" />
+      <entry key="H4" value="278.494960380364" />
+      <entry key="D1" value="1283.5845385405376" />
+      <entry key="W1" value="4632.683697233377" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000018852673958" />
-      <entry key="S2" value="1.0508838981706101" />
-      <entry key="S5" value="1.4755859273150929" />
-      <entry key="S10" value="2.2398456509841655" />
-      <entry key="S30" value="5.114518250849918" />
-      <entry key="S60" value="7.974322308891154" />
-      <entry key="M2" value="10.648610770789402" />
-      <entry key="M5" value="13.010991768793726" />
-      <entry key="M10" value="14.592665241614526" />
-      <entry key="M15" value="16.591583299342105" />
-      <entry key="M30" value="23.39913069612601" />
-      <entry key="H1" value="34.15213193728716" />
-      <entry key="H2" value="59.22926380514833" />
-      <entry key="H4" value="123.23407034333644" />
-      <entry key="D1" value="506.9643516665968" />
-      <entry key="W1" value="1723.6360688211676" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.5343190748958595E-265" />
+      <entry key="S2" value="9.753427267128625E-67" />
+      <entry key="S5" value="5.931160141664176E-27" />
+      <entry key="S10" value="1.0878135722872525E-13" />
+      <entry key="S30" value="7.575652274343087E-5" />
+      <entry key="S60" value="0.012308644855141083" />
+      <entry key="M2" value="0.15689776770482017" />
+      <entry key="M5" value="0.7312318502294688" />
+      <entry key="M10" value="1.5792209903024348" />
+      <entry key="M15" value="2.874666799795953" />
+      <entry key="M30" value="8.605772414751824" />
+      <entry key="H1" value="20.4070416634512" />
+      <entry key="H2" value="45.591659958719916" />
+      <entry key="H4" value="107.78045659804343" />
+      <entry key="D1" value="496.2488996043219" />
+      <entry key="W1" value="1719.395202798926" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="9.711138717711407E-5" />
-      <entry key="MS500" value="0.1575797774730579" />
-      <entry key="S2" value="0.7153147978719209" />
-      <entry key="S5" value="1.456400752886625" />
-      <entry key="S10" value="2.650018952153816" />
-      <entry key="S30" value="7.358283397968838" />
-      <entry key="S60" value="12.229209705559692" />
-      <entry key="M2" value="17.22878343015142" />
-      <entry key="M5" value="22.734159401571652" />
-      <entry key="M10" value="27.881456926014998" />
-      <entry key="M15" value="34.314613375936624" />
-      <entry key="M30" value="55.159432929045444" />
-      <entry key="H1" value="90.04294337979061" />
-      <entry key="H2" value="182.15766408471376" />
-      <entry key="H4" value="412.94874585342893" />
-      <entry key="D1" value="1790.2847823073637" />
-      <entry key="W1" value="6340.107390050974" />
+      <entry key="MS100" value="1.4719333834115725E-4" />
+      <entry key="MS500" value="0.17123006565185836" />
+      <entry key="S2" value="0.6744351206549953" />
+      <entry key="S5" value="1.0879424010638175" />
+      <entry key="S10" value="1.4152661027347389" />
+      <entry key="S30" value="1.764761650792406" />
+      <entry key="S60" value="1.9100245689238187" />
+      <entry key="M2" value="2.451231529015296" />
+      <entry key="M5" value="4.9515531973488045" />
+      <entry key="M10" value="8.812586255550963" />
+      <entry key="M15" value="13.883587772693142" />
+      <entry key="M30" value="33.67414559778126" />
+      <entry key="H1" value="72.87931530051632" />
+      <entry key="H2" value="163.0435088910213" />
+      <entry key="H4" value="386.2539834249711" />
+      <entry key="D1" value="1779.8163553583104" />
+      <entry key="W1" value="6352.069982471364" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -215,7 +219,7 @@
     "JUnit.ServerFacadeTests.badListGame.executor": "Run",
     "JUnit.ServerFacadeTests.badLogout.executor": "Run",
     "JUnit.ServerFacadeTests.badMakeGame.executor": "Run",
-    "JUnit.ServerFacadeTests.executor": "Coverage",
+    "JUnit.ServerFacadeTests.executor": "Run",
     "JUnit.ServerFacadeTests.joinGameTest.executor": "Run",
     "JUnit.ServerFacadeTests.listGame.executor": "Run",
     "JUnit.ServerFacadeTests.negativeJoinGame.executor": "Run",
@@ -363,6 +367,22 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="All in server" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="server" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All in shared" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="shared" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="WebSocketTests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="server" />
       <extension name="coverage">
@@ -378,52 +398,20 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="WebSocketTests.joinAfterLeaveGame" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="server" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="passoff.server.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="passoff.server" />
-      <option name="MAIN_CLASS_NAME" value="passoff.server.WebSocketTests" />
-      <option name="METHOD_NAME" value="joinAfterLeaveGame" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="WebSocketTests.multipleConcurrentGames" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="server" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="passoff.server.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="passoff.server" />
-      <option name="MAIN_CLASS_NAME" value="passoff.server.WebSocketTests" />
-      <option name="METHOD_NAME" value="multipleConcurrentGames" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <list>
       <item itemvalue="Application.ClientMain" />
       <item itemvalue="Application.ServerMain" />
+      <item itemvalue="JUnit.All in server" />
+      <item itemvalue="JUnit.All in shared" />
       <item itemvalue="JUnit.WebSocketTests" />
-      <item itemvalue="JUnit.WebSocketTests.joinAfterLeaveGame" />
-      <item itemvalue="JUnit.WebSocketTests.multipleConcurrentGames" />
     </list>
     <recent_temporary>
       <list>
         <item itemvalue="Application.ClientMain" />
         <item itemvalue="Application.ServerMain" />
         <item itemvalue="JUnit.WebSocketTests" />
-        <item itemvalue="JUnit.WebSocketTests.multipleConcurrentGames" />
-        <item itemvalue="JUnit.WebSocketTests.joinAfterLeaveGame" />
+        <item itemvalue="JUnit.All in shared" />
+        <item itemvalue="JUnit.All in server" />
       </list>
     </recent_temporary>
   </component>
@@ -461,7 +449,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="phase 5- code quality 4" />
     <MESSAGE value="phase 5- code quality 5 and more cleanup" />
     <MESSAGE value="phase 5- fixing what port to run on" />
     <MESSAGE value="phase 5- better error messages" />
@@ -486,7 +473,8 @@
     <MESSAGE value="phase 6 - adding catching the connecting player's color to print board correctly" />
     <MESSAGE value="phase 6 - fixing drawing board error" />
     <MESSAGE value="phase 6 - highlighting legal moves" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - highlighting legal moves" />
+    <MESSAGE value="phase 6 - highlighting legal moves works with checks, pins and it does not show king can move into check" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - highlighting legal moves works with checks, pins and it does not show king can move into check" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

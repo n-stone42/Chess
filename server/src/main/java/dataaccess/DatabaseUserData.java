@@ -60,10 +60,10 @@ public class DatabaseUserData implements UserDataAccess {
                         String password = resultSet.getString("Password");
                         String email = resultSet.getString("Email");
                         return new UserData(username, password, email);
-                    } throw new DataAccessException("Error could not get user 1 ", DataAccessException.Code.Unathurized);
+                    } throw new DataAccessException("Error could not find user", DataAccessException.Code.Unathurized);
                 }
 
-            } catch (SQLException ex) {throw new DataAccessException("Error could not get user 2" + ex.getMessage(), DataAccessException.Code.Unathurized);}
+            } catch (SQLException ex) {throw new DataAccessException("Error could find user" + ex.getMessage(), DataAccessException.Code.Unathurized);}
 
         } catch (SQLException ex) { throw new DataAccessException("Error could not create database" + ex.getMessage(), DataAccessException.Code.OtherError);}
     }
