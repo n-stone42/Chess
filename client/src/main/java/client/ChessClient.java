@@ -128,13 +128,15 @@ public class ChessClient  {
             if (params.length == 4) {
                 int col = letterToNumber(params[2]);
                 int row = Integer.parseInt(params[3]);
-                ChessPosition position = new ChessPosition(row, col);
-                ChessPiece piece = currentBoard.getPiece(position);
+                ChessPosition testPosition = new ChessPosition(row, col);
+                ChessPiece piece = currentBoard.getPiece(testPosition);
                 if (piece == null) {
                     return "given square is empty, no legal moves";
                 }
-                Collection<ChessMove> legalMoves = piece.pieceMoves(currentBoard, position);
-                return drawBoard.toString(currentBoard,userPlayerColor, legalMoves);
+                ChessGame.TeamColor pieceColor = currentBoard.getPiece(testPosition).getTeamColor();
+                ChessGame tempGame = new ChessGame(currentBoard, pieceColor);
+                Collection<ChessMove> validMoves = tempGame.validMoves(testPosition);
+                return drawBoard.toString(currentBoard, userPlayerColor, validMoves);
             }
 
         }

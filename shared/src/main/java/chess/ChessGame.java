@@ -265,14 +265,12 @@ public class ChessGame {
                 ChessBoard boardCopy = new ChessBoard(myBoard);
                 ChessGame testGame = new ChessGame(boardCopy, turn);
                 try {
-//
                     testGame.makeMove(move);
                     if (!testGame.isInCheck(teamColor)) {
-//
                         return false;
                     }
                 } catch (InvalidMoveException e) {
-//
+
                 }
             }
             // no valid move was found
