@@ -17,10 +17,7 @@ import websocket.messages.NotificationMessage;
 import websocket.messages.ServerMessage;
 
 import javax.management.Notification;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Locale;
-import java.util.Scanner;
+import java.util.*;
 
 public class ChessClient  {
 
@@ -118,11 +115,30 @@ public class ChessClient  {
                 case "leave" -> leave();
                 case "resign" -> resign();
                 case "make" -> makeMove(params);
+                case "highlight" -> highlight(params);
                     //connect, redraw chessboard, leave, make move, resign, highlight legal moves
             };
         } catch (Exception exception) {
             return exception.getMessage();
         }
+    }
+
+    public String highlight(String[] params) {
+        if (isInGameplay()) {
+            if (params.length == 4) {
+                int col = letterToNumber(params[2]);
+                int row = Integer.parseInt(params[3]);
+                ChessPosition position = new ChessPosition(row, col);
+                ChessPiece piece = currentBoard.getPiece(position);
+                if (piece == null) {
+                    return "given square is empty, no legal moves";
+                }
+                Collection<ChessMove> legalMoves = piece.pieceMoves(currentBoard, position);
+                return drawBoard.toString(currentBoard,userPlayerColor, legalMoves);
+            }
+
+        }
+        return "";
     }
 
     public Integer letterToNumber(String letter) {
@@ -183,7 +199,7 @@ public class ChessClient  {
             else {
                 move = new ChessMove(start, end , null);
             }
-            System.out.println("sending move" + move.toString());
+//            System.out.println("sending move" + move.toString());
             MakeMoveCommand command = new MakeMoveCommand(UserGameCommand.CommandType.MAKE_MOVE, sessionAuthToken, connectionGameID, move);
             ws.sendGameCommand(command);
             return "";
@@ -205,10 +221,6 @@ public class ChessClient  {
         return "";
     }
 
-//    public String makeMove(String[] params)  throws Exception {
-//
-//    }
-
     public String connect(String[] params) throws Exception{
         if (isSignedIn()) {
             if (params.length != 1) {
@@ -224,7 +236,7 @@ public class ChessClient  {
         return "error, failed to connect, try to signin in first";
     }
     public String showBoard() {
-        return drawBoard.toString(currentBoard, userPlayerColor);
+        return drawBoard.toString(currentBoard, userPlayerColor, null);
     }
     public String help() {
         if (!isSignedIn()) {
@@ -241,6 +253,10 @@ public class ChessClient  {
             redraw chess board - given new chess board
             leave - leave game
             make move - input chess move
+                enter starting position <letter>  <square>
+                enter end position <letter> <square>
+                if needed then enter promotion pice letter
+                be sure to include spaces between each entry
             resign - resign chess game
             highlight legal moves - select piece to highlight legal moves
             help - list possible commands
@@ -357,11 +373,11 @@ public class ChessClient  {
                 ChessBoard board = new ChessBoard();
                 board.resetBoard();
                 if (params[1].toLowerCase(Locale.ROOT).equals("white")) {
-                    output += drawBoard.toString(board, ChessGame.TeamColor.WHITE);
+                    output += drawBoard.toString(board, ChessGame.TeamColor.WHITE, null);
                     userPlayerColor = ChessGame.TeamColor.WHITE;
                 }
                 else {
-                    output += drawBoard.toString(board, ChessGame.TeamColor.BLACK);
+                    output += drawBoard.toString(board, ChessGame.TeamColor.BLACK, null);
                     userPlayerColor = ChessGame.TeamColor.BLACK;
                 }
                 return output;
@@ -388,7 +404,7 @@ public class ChessClient  {
             for (ModifiedGameData gameData: gameList) {
                 if (gameData.gameID() == gameID) {
 
-                    return drawBoard.toString(currentBoard, ChessGame.TeamColor.WHITE);
+                    return drawBoard.toString(currentBoard, ChessGame.TeamColor.WHITE, null);
                 }
             }
             throw new DataAccessException("game not found", DataAccessException.Code.BadRequest);

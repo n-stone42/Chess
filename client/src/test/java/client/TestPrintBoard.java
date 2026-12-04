@@ -11,11 +11,11 @@ public class TestPrintBoard {
     @Test
     public void printBoardWhite() {
         board.resetBoard();
-        System.out.print(drawBoard.toString(board, ChessGame.TeamColor.WHITE));
+        System.out.print(drawBoard.toString(board, ChessGame.TeamColor.WHITE, null));
     }
     @Test
     public void printBoardBlack() {
         board.resetBoard();
-        System.out.print(drawBoard.toString(board, ChessGame.TeamColor.BLACK));
+        System.out.print(drawBoard.toString(board, ChessGame.TeamColor.BLACK, null));
     }
 }
