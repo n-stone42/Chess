@@ -24,7 +24,7 @@ public class DrawBoard {
             return returnString;
         }
         else {
-            String returnString = "";
+            String returnString = "\n";
             String rowOfLettersBackwards = RESET_TEXT_COLOR + "   h   g   f  e   d   c  b   a " + "\n";
             returnString += rowOfLettersBackwards;
             for (int i = 1; i <= 8; i++) {

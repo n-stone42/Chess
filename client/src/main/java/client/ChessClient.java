@@ -28,6 +28,7 @@ public class ChessClient  {
     private ChessBoard currentBoard;
     private ChessGame.TeamColor userPlayerColor;
     private final WebSocketConnector ws;
+    private Map<Integer, Integer> gameIDMap;
 
 
     public ChessClient(String url) throws DataAccessException {
@@ -230,7 +231,12 @@ public class ChessClient  {
                     throw new DataAccessException("Error finding parameters expected gameID",
                             DataAccessException.Code.BadRequest);
                 }
-                int gameID = Integer.parseInt(params[0]);
+                updateGameIDMap();
+                int gameNumber = Integer.parseInt(params[0]);
+                if (Collections.max(gameIDMap.keySet()) < gameNumber || gameNumber < 1) {
+                    return "game number " + gameNumber + " is out of bounds";
+                }
+                int gameID = convertGameNumberToID(gameNumber);
                 UserGameCommand connectCommand = new UserGameCommand(UserGameCommand.CommandType.CONNECT,
                         sessionAuthToken, gameID);
                 ws.sendGameCommand(connectCommand);
@@ -335,9 +341,22 @@ public class ChessClient  {
         return "logged out";
     }
 
+    private void updateGameIDMap() throws DataAccessException{
+        Map<Integer, Integer> mapIDs = new HashMap<>();
+        int gameNumber =1;
+        ListGameResult result = serverFacade.listGame(sessionAuthToken);
+        ArrayList<ModifiedGameData> gameList = result.games();
+        for (ModifiedGameData gameData: gameList) {
+            mapIDs.put(gameNumber, gameData.gameID());
+            gameNumber++;
+        }
+        gameIDMap = mapIDs;
+    }
+
     public String list() throws DataAccessException {
         if (isSignedIn()) {
             try {
+                Map<Integer, Integer> mapIDs = new HashMap<>();
                 int gameNumber =1;
                 String output ="";
                 ListGameResult result = serverFacade.listGame(sessionAuthToken);
@@ -345,12 +364,18 @@ public class ChessClient  {
                 for (ModifiedGameData gameData: gameList) {
                     output += "Game " + gameNumber++ + " Game Name " + gameData.gameName()
                             + " Player of White: " + gameData.whiteUsername() + " Player of Black: " + gameData.blackUsername() + "\n";
+                    mapIDs.put(gameNumber, gameData.gameID());
                 }
+                gameIDMap = mapIDs;
                 return output;
             } catch (DataAccessException e) {
                 throw new RuntimeException(e.getMessage());
             }
         } throw new DataAccessException("not signed in", DataAccessException.Code.Unathurized);
+    }
+
+    public int convertGameNumberToID(int gameNumber) {
+        return gameIDMap.get(gameNumber);
     }
 
     public String createGame(String[] params) throws DataAccessException {
@@ -361,6 +386,7 @@ public class ChessClient  {
         if (isSignedIn()) {
             try {
                 CreateGameResult result = serverFacade.createGame(new CreateGameRequest(params[0]) , sessionAuthToken);
+                int gameID = result.gameID();
                 return "Created game:" + params[0];
             } catch (Exception exception) {
                 throw new RuntimeException(exception.getMessage());
@@ -369,35 +395,43 @@ public class ChessClient  {
     }
 
     public String joinGame(String[] params) throws DataAccessException {
-        if (!isSignedIn()) {
-            throw new DataAccessException("not signed in", DataAccessException.Code.Unathurized);
-        }
-        if (params.length != 2) {
-            throw new DataAccessException("error finding parameters, expected <gameID> playerColor <White or Black>",
-                    DataAccessException.Code.BadRequest);
-        }
         try {
+            if (!isSignedIn()) {
+                throw new DataAccessException("not signed in", DataAccessException.Code.Unathurized);
+            }
+            if (params.length != 2) {
+                throw new DataAccessException(
+                        "error finding parameters, expected <gameID> playerColor <White or Black>",
+                        DataAccessException.Code.BadRequest);
+            }
             try {
-                int gameID = Integer.parseInt(params[0]);
-                JoinGameResult result = serverFacade.joinGame(sessionAuthToken, params[1], gameID );
-                String output =  "joined game:" + gameID + "\n";
-                ChessBoard board = new ChessBoard();
-                board.resetBoard();
-                if (params[1].toLowerCase(Locale.ROOT).equals("white")) {
-                    output += drawBoard.toString(board, ChessGame.TeamColor.WHITE, null);
-                    userPlayerColor = ChessGame.TeamColor.WHITE;
+                try {
+                    updateGameIDMap();
+                    int gameNumber = Integer.parseInt(params[0]);
+                    if (Collections.max(gameIDMap.keySet()) < gameNumber || gameNumber < 0) {
+                        return "game number " + gameNumber + " is out of bounds";
+                    }
+                    int gameID = convertGameNumberToID(gameNumber);
+                    JoinGameResult result = serverFacade.joinGame(sessionAuthToken, params[1], gameID);
+                    String output = "joined game:" + gameID + "\n";
+                    ChessBoard board = new ChessBoard();
+                    board.resetBoard();
+                    if (params[1].toLowerCase(Locale.ROOT).equals("white")) {
+                        output += drawBoard.toString(board, ChessGame.TeamColor.WHITE, null);
+                        userPlayerColor = ChessGame.TeamColor.WHITE;
+                    } else {
+                        output += drawBoard.toString(board, ChessGame.TeamColor.BLACK, null);
+                        userPlayerColor = ChessGame.TeamColor.BLACK;
+                    }
+                    return output;
+                } catch (NumberFormatException exception) {
+                    throw new DataAccessException("expected number for gameID, got " + params[0],
+                            DataAccessException.Code.BadRequest);
                 }
-                else {
-                    output += drawBoard.toString(board, ChessGame.TeamColor.BLACK, null);
-                    userPlayerColor = ChessGame.TeamColor.BLACK;
-                }
-                return output;
-            } catch (NumberFormatException exception) {
-                throw new DataAccessException("expected number for gameID, got " + params[0],
-                    DataAccessException.Code.BadRequest);}
-        } catch (DataAccessException exception) {
-            throw new RuntimeException(exception.getMessage());
-        }
+            } catch (DataAccessException exception) {
+                throw new RuntimeException(exception.getMessage());
+            }
+        } catch (Exception e) {return "an error happened trying to join game";}
     }
 
     public String viewGame(String[] params) throws DataAccessException {

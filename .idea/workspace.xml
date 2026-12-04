@@ -4,19 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - better error handeling">
+    <list default="true" id="398cd535-758a-4a46-bd8a-fa67c1eacd61" name="Changes" comment="phase 6 - changing to auto incement game ID in database to reslove list game and create game errors in the client">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/dataaccess/DatabaseGameData.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/dataaccess/DatabaseGameData.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/dataaccess/GameDataAccess.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/dataaccess/GameDataAccess.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/dataaccess/MemoryGameDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/dataaccess/MemoryGameDAO.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/service/GameService$JoinGameResult.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/service/GameService$JoinGameResult.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/production/server/service/GameService.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/server/service/GameService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseGameData.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/DatabaseGameData.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/GameDataAccess.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/GameDataAccess.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/dataaccess/MemoryGameDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/dataaccess/MemoryGameDAO.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/main/java/service/GameService.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/service/GameService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/test/java/dataaccess/sql/DataBaseTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/test/java/dataaccess/sql/DataBaseTests.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/server/src/test/java/service/UserServiceTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/test/java/service/UserServiceTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/ChessClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java" beforeDir="false" afterPath="$PROJECT_DIR$/client/src/main/java/client/DrawBoard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/production/client/client/ChessClient.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/ChessClient.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/production/client/client/DrawBoard.class" beforeDir="false" afterPath="$PROJECT_DIR$/production/client/client/DrawBoard.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -75,61 +69,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.8307984682390346E-11" />
-      <entry key="MS500" value="0.007769298192759489" />
-      <entry key="S2" value="0.29688991651835256" />
-      <entry key="S5" value="0.6152309555845054" />
-      <entry key="S10" value="0.7843665951487903" />
-      <entry key="S30" value="0.9223934942283114" />
-      <entry key="S60" value="0.9823530275799454" />
-      <entry key="M2" value="1.2433653555275415" />
-      <entry key="M5" value="3.027500023544569" />
-      <entry key="M10" value="9.097210384831682" />
-      <entry key="M15" value="16.281141911844593" />
-      <entry key="M30" value="35.973647781979935" />
-      <entry key="H1" value="68.55952615405641" />
-      <entry key="H2" value="133.82727346375387" />
-      <entry key="H4" value="289.67603422318234" />
-      <entry key="D1" value="1307.5271654709475" />
-      <entry key="W1" value="4675.669414845081" />
+      <entry key="MS100" value="1.000000044859849" />
+      <entry key="MS500" value="1.0339134249297635" />
+      <entry key="S2" value="1.4382999151162246" />
+      <entry key="S5" value="1.866009418003487" />
+      <entry key="S10" value="2.2428209101801277" />
+      <entry key="S30" value="3.1931810026816274" />
+      <entry key="S60" value="4.603923202583843" />
+      <entry key="M2" value="6.573601269911584" />
+      <entry key="M5" value="12.077799481476045" />
+      <entry key="M10" value="23.165045385349995" />
+      <entry key="M15" value="33.32027221408558" />
+      <entry key="M30" value="58.87095073560883" />
+      <entry key="H1" value="100.40380995948647" />
+      <entry key="H2" value="172.6142946160797" />
+      <entry key="H4" value="327.34612873456047" />
+      <entry key="D1" value="1365.9391146769174" />
+      <entry key="W1" value="4761.581473629853" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000001656" />
-      <entry key="S30" value="1.0000549304896895" />
-      <entry key="S60" value="1.0074130051298815" />
-      <entry key="M2" value="1.089229025018517" />
-      <entry key="M5" value="1.7381518758628203" />
-      <entry key="M10" value="3.6530532381706533" />
-      <entry key="M15" value="5.609237674861428" />
-      <entry key="M30" value="10.972070589848348" />
-      <entry key="H1" value="21.749028710445884" />
-      <entry key="H2" value="45.5018825215732" />
-      <entry key="H4" value="104.78989741623823" />
-      <entry key="D1" value="497.3353300890319" />
-      <entry key="W1" value="1727.9916322134136" />
+      <entry key="MS100" value="6.594292687231605E-11" />
+      <entry key="MS500" value="0.010035922358058419" />
+      <entry key="S2" value="0.4796996076316486" />
+      <entry key="S5" value="1.1179532431026835" />
+      <entry key="S10" value="1.4929743493639531" />
+      <entry key="S30" value="1.9666048956272857" />
+      <entry key="S60" value="2.7692010071972155" />
+      <entry key="M2" value="4.376134736691668" />
+      <entry key="M5" value="8.175090083949211" />
+      <entry key="M10" value="13.750854288453532" />
+      <entry key="M15" value="18.205973976355516" />
+      <entry key="M30" value="27.49010275353788" />
+      <entry key="H1" value="40.502910024808706" />
+      <entry key="H2" value="64.37740667106345" />
+      <entry key="H4" value="120.85882486787872" />
+      <entry key="D1" value="518.546841173373" />
+      <entry key="W1" value="1759.6594605761395" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.162814719970118E-11" />
-      <entry key="MS500" value="0.008042155745641459" />
-      <entry key="S2" value="0.39818985633621434" />
-      <entry key="S5" value="1.0141448295226088" />
-      <entry key="S10" value="1.4157508327030426" />
-      <entry key="S30" value="1.7802801078955086" />
-      <entry key="S60" value="1.9156736912853882" />
-      <entry key="M2" value="2.2932696059321067" />
-      <entry key="M5" value="4.743076891508843" />
-      <entry key="M10" value="12.72738599869713" />
-      <entry key="M15" value="21.867169226597714" />
-      <entry key="M30" value="46.924146098489246" />
-      <entry key="H1" value="90.28889665117114" />
-      <entry key="H2" value="179.30974699073946" />
-      <entry key="H4" value="394.44415155220247" />
-      <entry key="D1" value="1804.8452281013697" />
-      <entry key="W1" value="6403.652067926062" />
+      <entry key="MS100" value="0.043585743823230064" />
+      <entry key="MS500" value="0.5583478895195455" />
+      <entry key="S2" value="1.5923624788177002" />
+      <entry key="S5" value="2.737289751637623" />
+      <entry key="S10" value="3.5662498707394317" />
+      <entry key="S30" value="5.070967990493811" />
+      <entry key="S60" value="7.3037595736817975" />
+      <entry key="M2" value="10.895742853352344" />
+      <entry key="M5" value="20.20925944361267" />
+      <entry key="M10" value="36.87115525441131" />
+      <entry key="M15" value="51.48287534038362" />
+      <entry key="M30" value="86.32445213926435" />
+      <entry key="H1" value="140.87760744161926" />
+      <entry key="H2" value="236.96733180958628" />
+      <entry key="H4" value="448.1812148485464" />
+      <entry key="D1" value="1884.4681908726475" />
+      <entry key="W1" value="6521.2318347072" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -348,7 +342,42 @@
       <recent name="service" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.DataBaseTests">
+  <component name="RunManager" selected="Application.ClientMain">
+    <configuration name="ClientMain" type="Application" factoryName="Application" singleton="false" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="client.ClientMain" />
+      <module name="client" />
+      <option name="VM_PARAMETERS" value="--enable-final-field-mutation=ALL-UNNAMED" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="client.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ServerMain" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="server.ServerMain" />
+      <module name="server" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="server.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="All in server" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="server" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="DataBaseTests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="server" />
       <extension name="coverage">
@@ -364,23 +393,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="DataBaseTests.testJoinGame" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="server" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="dataaccess.sql.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="dataaccess.sql" />
-      <option name="MAIN_CLASS_NAME" value="dataaccess.sql.DataBaseTests" />
-      <option name="METHOD_NAME" value="testJoinGame" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="StandardAPITests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="WebSocketTests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="server" />
       <extension name="coverage">
         <pattern>
@@ -389,57 +402,26 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="passoff.server" />
-      <option name="MAIN_CLASS_NAME" value="passoff.server.StandardAPITests" />
+      <option name="MAIN_CLASS_NAME" value="passoff.server.WebSocketTests" />
       <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="UserServiceTests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="server" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="service" />
-      <option name="MAIN_CLASS_NAME" value="service.UserServiceTests" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="UserServiceTests.testCreateGame" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="server" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="service" />
-      <option name="MAIN_CLASS_NAME" value="service.UserServiceTests" />
-      <option name="METHOD_NAME" value="testCreateGame" />
-      <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <list>
+      <item itemvalue="Application.ClientMain" />
+      <item itemvalue="Application.ServerMain" />
+      <item itemvalue="JUnit.WebSocketTests" />
+      <item itemvalue="JUnit.All in server" />
       <item itemvalue="JUnit.DataBaseTests" />
-      <item itemvalue="JUnit.DataBaseTests.testJoinGame" />
-      <item itemvalue="JUnit.StandardAPITests" />
-      <item itemvalue="JUnit.UserServiceTests" />
-      <item itemvalue="JUnit.UserServiceTests.testCreateGame" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="Application.ClientMain" />
+        <item itemvalue="Application.ServerMain" />
+        <item itemvalue="JUnit.WebSocketTests" />
+        <item itemvalue="JUnit.All in server" />
         <item itemvalue="JUnit.DataBaseTests" />
-        <item itemvalue="JUnit.DataBaseTests.testJoinGame" />
-        <item itemvalue="JUnit.UserServiceTests" />
-        <item itemvalue="JUnit.UserServiceTests.testCreateGame" />
-        <item itemvalue="JUnit.StandardAPITests" />
       </list>
     </recent_temporary>
   </component>
@@ -477,7 +459,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="phase 5- fixing what port to run on" />
     <MESSAGE value="phase 5- better error messages" />
     <MESSAGE value="phase 5- commit after passoff changes" />
     <MESSAGE value="phase 6 - basic webSocket pipeline working" />
@@ -502,7 +483,8 @@
     <MESSAGE value="phase 6 - highlighting legal moves" />
     <MESSAGE value="phase 6 - highlighting legal moves works with checks, pins and it does not show king can move into check" />
     <MESSAGE value="phase 6 - better error handeling" />
-    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - better error handeling" />
+    <MESSAGE value="phase 6 - changing to auto incement game ID in database to reslove list game and create game errors in the client" />
+    <option name="LAST_COMMIT_MESSAGE" value="phase 6 - changing to auto incement game ID in database to reslove list game and create game errors in the client" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -536,18 +518,18 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java</url>
-          <line>165</line>
-          <option name="timeStamp" value="179" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java</url>
-          <line>130</line>
-          <option name="timeStamp" value="181" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/server/src/main/java/websocket/WebSocketHandler.java</url>
-          <line>210</line>
+          <line>233</line>
           <option name="timeStamp" value="183" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/client/src/main/java/client/ChessClient.java</url>
+          <line>356</line>
+          <option name="timeStamp" value="202" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/client/src/main/java/client/ChessClient.java</url>
+          <line>344</line>
+          <option name="timeStamp" value="204" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/server/src/main/java/dataaccess/MemoryAuthDAO.java</url>
